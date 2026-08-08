@@ -6,15 +6,24 @@ import 'unit.dart';
 
 // Here we design product model to make it hive compatible so that its based on product data
 // now how to make it so that hive understand this we use type adapter.
+//
 @HiveType(typeId: 0)
 class Product {
+  @HiveField(0)
   final int id;
+  @HiveField(1)
   final int quantity;
+  @HiveField(2)
   final String name;
+  @HiveField(3)
   final String category;
+  @HiveField(4)
   final Unit unit;
+  @HiveField(5)
   final double costPrice;
+  @HiveField(6)
   final double sellingPrice;
+  @HiveField(7)
   final int minimumStock;
 
   Product({
