@@ -1,0 +1,72 @@
+Phase 0 (Already Done)
+✅ Requirements
+
+✅ Domain Model
+
+✅ User Flow
+
+✅ High-Level Architecture
+
+✅ Folder Structure
+
+✅ pubspec.yaml 
+This is for every project make sure this is kept in the data.
+
+->since in invenotry management the focus is onproduct so we will revolve thingsd around
+product only.
+so the dependency chain starts like this 
+Product
+      │
+      ▼
+Hive Adapter
+      │
+      ▼
+Repository
+      │
+      ▼
+ViewModel
+      │
+      ▼
+UI
+
+
+
+so how to understand the whole Architecture and coding we start by followin the produc.
+1. find the core business identity
+-> in his case its product , in other it oculd be expense for expense tracker, order for restro, message for whatsapp.
+2. design that entity.
+3. create the model be it product.dart/expense.dart/message.dart
+4.where will it be store? Hive
+5. who will save it into the hive ? Repository
+6.who tells the Repository what to save? view model
+7.who trigger ViewModel? ui
+
+
+->unit.dart file
+1. this file will help to set invetory product unit standards using different 
+types of data. 
+2. here is the list of feed for product.dart file that will require units 
+Product
+│
+├── id            → int
+├── name          → string
+├── category      → string
+├── quantity      → int
+├── unit          → peices/kg/ltr -> enum(unit.dart file only)
+├── costPrice     → double int 
+├── sellingPrice  → double int 
+└── minimumStock  → int
+
+->product.dart file
+Business requirement
+        ↓
+Product data
+        ↓
+Dart Product model
+        ↓
+Make it Hive-compatible
+        ↓
+Hive stores Product objects.
+1. In product.dart file make sure the class entity we are dealing that stores the custom blueprint for object(i.e class whatever entity,)
+must have intialized using constructur using the required this.
+2. To make it hive compatible we need two things hive adapter 
