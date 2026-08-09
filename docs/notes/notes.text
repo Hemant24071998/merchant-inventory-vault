@@ -69,4 +69,23 @@ Make it Hive-compatible
 Hive stores Product objects.
 1. In product.dart file make sure the class entity we are dealing that stores the custom blueprint for object(i.e class whatever entity,)
 must have intialized using constructur using the required this.
-2. To make it hive compatible we need two things hive adapter 
+2. To make it hive compatible we need hive adapter.
+3. how hive adapter works is that it uses @HiveType (using a Type ID) defines an entire custom class
+  for binary serialization, while @HiveField (using a Field Index) identifies specific properties inside that class.
+Product model                  ✅
+@HiveType / @HiveField         ✅
+ProductAdapter                 ✅ generated
+Serialization                 ✅ understood
+hive_registrar.g.dart          ✅ generated
+
+                ↓ NEXT
+
+Initialize Hive
+      ↓
+Register generated adapters
+      ↓
+Open Box<Product>
+      ↓
+Test put/get
+      ↓
+Repository

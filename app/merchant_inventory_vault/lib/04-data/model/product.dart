@@ -1,8 +1,9 @@
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
+import 'package:hive_ce/hive.dart';
 
 // unit.dart import
 
 import 'unit.dart';
+part 'product.g.dart';
 
 // Here we design product model to make it hive compatible so that its based on product data
 // now how to make it so that hive understand this we use type adapter.
