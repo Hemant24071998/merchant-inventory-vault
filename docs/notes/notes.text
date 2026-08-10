@@ -57,7 +57,7 @@ Product
 ├── sellingPrice  → double int 
 └── minimumStock  → int
 
-->product.dart file
+->product.dart file(WHAT KIND OF PRODUCT/ENTITY IS NEEDED TO BE STORED)
 Business requirement
         ↓
 Product data
@@ -89,3 +89,30 @@ Open Box<Product>
 Test put/get
       ↓
 Repository
+ONCE HIVE UNDERSTANDS WHAT PRODUCT IS ,NEXT STEP IS WHERE TO STORE PRODUCTS.
+-> hive_box.dart file(THIS IS WHERE TO STORE PRODUCTS)
+1. in here the focus is to oen the hive box and a way to open our custom box called product.
+REMEMBER THE PROGRESSION 
+STEP 1
+Define entity
+        ↓
+Product
+        ↓
+STEP 2
+Tell Hive how to serialize it
+        ↓
+@HiveType + @HiveField
+        ↓
+STEP 3  ← 
+Tell Hive where the entities will live
+        ↓
+Box<Product>
+        ↓
+STEP 4
+Actually manipulate the data
+        ↓
+add / get / update / delete
+        ↓
+STEP 5
+Hide those operations behind Repository
+3. 
