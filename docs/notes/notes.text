@@ -115,4 +115,19 @@ add / get / update / delete
         ↓
 STEP 5
 Hide those operations behind Repository
-3. 
+->hive_init.dart        
+1. main.dart
+   ↓
+initializeHive()
+   ↓
+Hive.initFlutter()
+   ↓
+registerAdapters()  // Hive doesn't inherently know how to turn that object into stored data.
+
+The ProductAdapter is the translator:
+   ↓
+openProductBox()
+   ↓
+runApp()
+
+
