@@ -129,5 +129,26 @@ The ProductAdapter is the translator:
 openProductBox()
    ↓
 runApp()
+2.ProductAdapter is the translator and every project with hive build offline will have it 
+Product object
+      ↓
+ProductAdapter
+      ↓
+Hive storage and vice versa from hive storage to productadapter to product obejct so we register the adapter.
 
+-> product_repo.dart
+1.This is dart file that focuses on fucntionality of hive like adding things deleting hings an dother fuctions.
+2.here we when we wil be using funcions like add,edit,delete,read it will be ased on whethere the fucntions takes is to perform takes alonger time or it takes faster way
+like reading uisng .get method for function pullallproducts but for in case for add product we will use future cause it iwll take time.
+3. 
+Future<void> addProduct(Product product) async {
+  final box = Hive.box<Product>('product');
+  await box.put(product.id, product);
+}
+-> meaning "I'm adding a Product, and this operation finishes asynchronously." for future code for addproduct with void return type.
+->final box=Hive.box<product>('box name'); give me an already ope product box.
+->await box.put(product.id, product); sotre this using product id and then wait until hive finises storing it.
+4. this works for same as dlete product edit prodcut and other things except the read part.
 
+->product_viewmodel.dart 
+1. 
