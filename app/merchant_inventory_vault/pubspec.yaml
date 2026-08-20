@@ -36,6 +36,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   hive_ce: ^2.13.2 
   hive_ce_flutter: ^2.3.2
+  flutter_riverpod: ^2.6.1
   
 
 dev_dependencies:

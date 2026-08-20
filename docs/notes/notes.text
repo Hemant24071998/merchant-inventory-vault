@@ -151,4 +151,22 @@ Future<void> addProduct(Product product) async {
 4. this works for same as dlete product edit prodcut and other things except the read part.
 
 ->product_viewmodel.dart 
-1. 
+1. now here we would deal with triverpod that temporatliy stores the memeory for app to interact.
+2. now in here how notfierprovider works
+       NotifierProvider
+             │
+             │ manages
+             ▼
+      ProductViewModel
+             │
+             │ extends
+             ▼
+    Notifier<List<Product>>
+             │
+             │ manages
+             ▼
+           state
+             │
+             ▼
+       List<Product>
+4. 
