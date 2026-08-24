@@ -151,7 +151,7 @@ Future<void> addProduct(Product product) async {
 4. this works for same as dlete product edit prodcut and other things except the read part.
 
 ->product_viewmodel.dart 
-1. now here we would deal with triverpod that temporatliy stores the memeory for app to interact.
+1. now here we would deal with riverpod that temporatliy stores the memeory for app to interact.
 2. now in here how notfierprovider works
        NotifierProvider
              │
@@ -169,4 +169,17 @@ Future<void> addProduct(Product product) async {
              │
              ▼
        List<Product>
-4. 
+4. Think of it as:
+
+StateProvider:
+StateProvider → StateController → state
+
+NotifierProvider:
+NotifierProvider → Notifier/ViewModel → state + methods
+
+So the important substitution is:
+
+StateController → Notifier
+5. now commes the methods in the methods since almost all of them needs to be
+ updated,add delted but also to remeber ther original state as well.
+6. so for that to work we need future and aysnc with every method we pour in.
