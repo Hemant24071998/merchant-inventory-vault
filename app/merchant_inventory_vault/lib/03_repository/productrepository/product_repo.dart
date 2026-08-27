@@ -22,15 +22,13 @@ Future<void> updateProduct(Product product) async {
 
 // get product by id
 
-Product? getProductById(Product product) {
+Product? getProductById(int id) {
   final box = Hive.box<Product>('product');
-  if (product!=null) {
-    return box.get(product.id);
-  }
+  return box.get(id);
 }
 
 //getallproduct
-List<Product> getAllProduct(Product product) {
+List<Product> getAllProduct() {
   final box = Hive.box<Product>('product');
   return box.values.toList();
 }

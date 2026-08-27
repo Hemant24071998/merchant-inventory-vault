@@ -183,3 +183,9 @@ StateController → Notifier
 5. now commes the methods in the methods since almost all of them needs to be
  updated,add delted but also to remeber ther original state as well.
 6. so for that to work we need future and aysnc with every method we pour in.
+7. addProduct,deleteProduct,updateProduct will all be future async marked with state updation, whereas 
+the getproductbyid and getallproduct wil e sync ones. 
+8. REMEMBER to convert state data that is riverpod data to map use state.map(
+        in this code with old data for to change it with new data using if statement and id 
+        of pproduct to match it. 
+)
