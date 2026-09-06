@@ -31,8 +31,8 @@ class ProductViewModel extends Notifier<List<Product>> {
         }
         return oldproduct;
       }).toList();
-    } on Exception catch (e) {
-      // TODO
+    } catch (e) {
+      //
     }
   }
 
@@ -42,7 +42,7 @@ class ProductViewModel extends Notifier<List<Product>> {
       state = state.where((oldproduct) {
         return product.id != oldproduct.id;
       }).toList();
-    } on Exception catch (e) {
+    } catch (e) {
       //
     }
   }

@@ -22,7 +22,10 @@ class ProductAdapter extends TypeAdapter<Product> {
       name: fields[2] as String,
       category: fields[3] as String,
       costPrice: (fields[5] as num).toDouble(),
-      minimumStock: (fields[7] as num).toInt(),
+      supplier: fields[7] as String?,
+      addedOn: fields[8] as DateTime,
+      lastUpdated: fields[9] as DateTime,
+      notes: fields[10] as String?,
       sellingPrice: (fields[6] as num).toDouble(),
       unit: fields[4] as Unit,
     );
@@ -31,7 +34,7 @@ class ProductAdapter extends TypeAdapter<Product> {
   @override
   void write(BinaryWriter writer, Product obj) {
     writer
-      ..writeByte(8)
+      ..writeByte(11)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -47,7 +50,13 @@ class ProductAdapter extends TypeAdapter<Product> {
       ..writeByte(6)
       ..write(obj.sellingPrice)
       ..writeByte(7)
-      ..write(obj.minimumStock);
+      ..write(obj.supplier)
+      ..writeByte(8)
+      ..write(obj.addedOn)
+      ..writeByte(9)
+      ..write(obj.lastUpdated)
+      ..writeByte(10)
+      ..write(obj.notes);
   }
 
   @override

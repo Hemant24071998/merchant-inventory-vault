@@ -25,7 +25,13 @@ class Product {
   @HiveField(6)
   final double sellingPrice;
   @HiveField(7)
-  final int minimumStock;
+  final String? supplier;
+  @HiveField(8)
+  final DateTime addedOn;
+  @HiveField(9)
+  final DateTime lastUpdated;
+  @HiveField(10)
+  final String? notes;
 
   Product({
     required this.id,
@@ -33,7 +39,10 @@ class Product {
     required this.name,
     required this.category,
     required this.costPrice,
-    required this.minimumStock,
+    this.supplier, // optional
+    required this.addedOn,
+    required this.lastUpdated,
+    this.notes, // optional
     required this.sellingPrice,
     required this.unit,
   });
