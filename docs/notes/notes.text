@@ -191,6 +191,10 @@ the getproductbyid and getallproduct wil e sync ones.
 )
 
 
-PRESENTATION
-1. DASHBOARD
- -a. 
+PRESENTATION 
+1. IT HAS TOTAL 11 PAGES OF UI 
+ -a. FIRST PAGE PRODUCT DETAILS
+   -> This page focuses on product details inlcuding supplier, notes, last added,last updated,
+   and stock data along with pic.
+   -> it communicates with other UI page called product page which when clicked reveals this page thus
+ tranesing the product id from that page to this for data retrivel so tha product details page could talk to hive using view model and riverpod.

@@ -1,6 +1,6 @@
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import 'package:merchant_inventory_vault/03_repository/productrepository/product_repo.dart'
-    as productRepo;
+    as productrepo;
 import 'package:merchant_inventory_vault/04-data/model/product.dart';
 
 final productViewModelNotifier =
@@ -10,12 +10,12 @@ class ProductViewModel extends Notifier<List<Product>> {
   @override
   List<Product> build() {
     // TODO: implement build
-    return productRepo.getAllProduct();
+    return productrepo.getAllProduct();
   }
 
   Future<void> addProduct(Product product) async {
     try {
-      await productRepo.addProduct(product);
+      await productrepo.addProduct(product);
       state = [...state, product];
     } catch (e) {
       //
@@ -24,7 +24,7 @@ class ProductViewModel extends Notifier<List<Product>> {
 
   Future<void> updateProduct(Product product) async {
     try {
-      await productRepo.updateProduct(product);
+      await productrepo.updateProduct(product);
       state = state.map((oldproduct) {
         if (oldproduct.id == product.id) {
           return product;
@@ -38,7 +38,7 @@ class ProductViewModel extends Notifier<List<Product>> {
 
   Future<void> deleteProduct(Product product) async {
     try {
-      await productRepo.deleteProduct(product);
+      await productrepo.deleteProduct(product);
       state = state.where((oldproduct) {
         return product.id != oldproduct.id;
       }).toList();
@@ -49,13 +49,13 @@ class ProductViewModel extends Notifier<List<Product>> {
 
   Product? getProductByid(int id) {
     try {
-      return productRepo.getProductById(id);
+      return productrepo.getProductById(id);
     } on Exception catch (e) {
       return null;
     }
   }
 
   List<Product> getAllProducts() {
-    return productRepo.getAllProduct();
+    return productrepo.getAllProduct();
   }
 }

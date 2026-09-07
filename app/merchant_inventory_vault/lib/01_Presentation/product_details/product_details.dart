@@ -2,13 +2,18 @@ import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
-import "package:merchant_inventory_vault/04-data/model/product.dart";
 
 class ProductDetails extends ConsumerWidget {
-  const ProductDetails({super.key});
+  // get product by id from view model
+  final int productId;
+
+  const ProductDetails({super.key, required this.productId});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // TODO: implement build
+    final product = ref
+        .read(productViewModelNotifier.notifier)
+        .getProductByid(productId);
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(onPressed: () {}, icon: Icon(Icons.arrow_back)),
@@ -30,10 +35,10 @@ class ProductDetails extends ConsumerWidget {
                   Column(
                     children: [
                       // everything gets updated using hive stricture especiall viewmodel
-                      Text("product name"),
-                      Text("Category:"),
-                      Text("Stock:"),
-                      Text("₹"),
+                      Text((product!.name)),
+                      Text("Category${product.category}"),
+                      Text("Stock ${product.quantity}"),
+                      Text("₹${product.sellingPrice}"),
                     ],
                   ),
                 ],
