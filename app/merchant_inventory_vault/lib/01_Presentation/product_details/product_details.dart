@@ -3,6 +3,9 @@ import "package:flutter_riverpod/flutter_riverpod.dart";
 
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 
+// date in dd mm yyyy formant
+import 'package:intl/intl.dart';
+
 class ProductDetails extends ConsumerWidget {
   // get product by id from view model
   final int productId;
@@ -16,9 +19,22 @@ class ProductDetails extends ConsumerWidget {
         .getProductByid(productId);
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(onPressed: () {}, icon: Icon(Icons.arrow_back)),
+        leading: IconButton(
+          onPressed: () {
+            // back button
+          },
+          icon: Icon(Icons.arrow_back),
+        ),
         title: Text("Product Details"),
-        actions: [IconButton(onPressed: () {}, icon: Icon(Icons.edit))],
+        // linking edit icon to edit product page
+        actions: [
+          IconButton(
+            onPressed: () {
+              // edit button linking
+            },
+            icon: Icon(Icons.edit),
+          ),
+        ],
       ),
 
       // BODY WILL BE DIVIDED INTO THREE SECTIONS FIRS SECTION IS IMAGE AND PRODUCT NAME AND CONTENTS.
@@ -53,7 +69,7 @@ class ProductDetails extends ConsumerWidget {
                 children: [
                   const Text("Purchase price"),
                   // purchase price update itself
-                  Text("₹"),
+                  Text("₹${product.costPrice}"),
                 ],
               ),
               Row(
@@ -61,7 +77,7 @@ class ProductDetails extends ConsumerWidget {
                 children: [
                   const Text("Selling Price"),
                   // selling price update itself
-                  Text("₹"),
+                  Text("₹${product.sellingPrice}"),
                 ],
               ),
               Row(
@@ -69,14 +85,14 @@ class ProductDetails extends ConsumerWidget {
                 children: [
                   const Text("Supplier"),
                   // supplier name update itself
-                  Text("supplier name update"),
+                  Text(product.supplier ?? "Not Provided"),
                 ],
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text("Added on"),
-
+                  Text(DateFormat('dd MMM YYYY').format(product.addedOn)),
                   // date forma in dd month yyyy
                 ],
               ),
@@ -85,6 +101,7 @@ class ProductDetails extends ConsumerWidget {
                 children: [
                   const Text("Last Updated"),
                   // date format in dd month yyyy
+                  Text(DateFormat('dd MMM YYYY').format(product.lastUpdated)),
                 ],
               ),
 
@@ -93,6 +110,7 @@ class ProductDetails extends ConsumerWidget {
                 children: [
                   const Text("Notes"),
                   // notes data from hive
+                  Text(product.notes ?? "no notes"),
                 ],
               ),
             ],

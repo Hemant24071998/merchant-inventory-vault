@@ -198,3 +198,17 @@ PRESENTATION
    and stock data along with pic.
    -> it communicates with other UI page called product page which when clicked reveals this page thus
  tranesing the product id from that page to this for data retrivel so tha product details page could talk to hive using view model and riverpod.
+
+-b. EDIT PRODUCT PAGE 
+-> Architecture
+    appbar -> 1. back button.
+    2. tittle("edit product").
+    Body-> 1. singlescrollable item in that we have 
+    a. product image on the left side and then in same row name of the product.
+    b. Then a form 
+      1. label name is product name. -> text field.
+      2. label name has category.-> list of 9 catageories.
+      3. purchase price  and selling price in same row  with two distinct text fields.
+      4.quantity,supplier and notes as labels along with respective fields. 
+    c. two buttons on foot is cancel on left and update product on right.
+     
