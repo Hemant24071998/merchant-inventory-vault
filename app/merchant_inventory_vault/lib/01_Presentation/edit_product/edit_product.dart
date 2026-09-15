@@ -22,6 +22,17 @@ class EditProductState extends ConsumerState<EditProduct> {
   final notesTextEditingCtrl = TextEditingController();
 
   List<String> categories = ['Flour', 'Oil', 'Spices', 'Noodles', 'Soap'];
+  @override
+  void dispose() {
+    productNameTextEditingCtrl.dispose();
+    purchasePriceTextEditingCtrl.dispose();
+    sellingPriceTextEditingCtrl.dispose();
+    quantityTextEditingCtrl.dispose();
+    supplierTextEditingCtrl.dispose();
+    notesTextEditingCtrl.dispose();
+
+    super.dispose();
+  }
 
   String? selectedCategory;
   @override
@@ -54,28 +65,76 @@ class EditProductState extends ConsumerState<EditProduct> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // image assets
-                SizedBox(width: 10),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [Text('ashirvad aataa 1kg')],
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    'assets/images/flour.jpg',
+                    height: 90,
+                    width: 90,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+
+                SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        product!.name,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
-            SizedBox(height: 10),
+
+            //! product name
+            SizedBox(height: 20),
             Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text('Product Name'),
-                TextField(controller: productNameTextEditingCtrl),
+                Text(
+                  'Product Name*',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+                const SizedBox(height: 6),
+                TextField(
+                  controller: productNameTextEditingCtrl,
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 14,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                  ),
+                ),
               ],
             ),
-            SizedBox(height: 10),
+            SizedBox(height: 16),
+
+            //! category
             Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Category"),
+                Text("Category*"),
                 DropdownButtonFormField<String>(
                   initialValue: selectedCategory,
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                  ),
                   items: categories.map((String targetcategory) {
                     return DropdownMenuItem(
                       value: targetcategory,
@@ -90,41 +149,119 @@ class EditProductState extends ConsumerState<EditProduct> {
                 ),
               ],
             ),
+
+            SizedBox(height: 16),
+
+            // ! price options
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  children: [
-                    Text("Purchase Price"),
-                    TextField(controller: purchasePriceTextEditingCtrl),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("Purchase Price*"),
+                      TextField(
+                        controller: purchasePriceTextEditingCtrl,
+                        decoration: InputDecoration(
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 14,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                Column(
-                  children: [
-                    Text('Selling Price'),
-                    TextField(controller: sellingPriceTextEditingCtrl),
-                  ],
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    children: [
+                      Text('Selling Price*'),
+                      TextField(
+                        controller: sellingPriceTextEditingCtrl,
+                        decoration: InputDecoration(
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 14,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
+            SizedBox(height: 16),
+
+            //! quantity
             Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Quantity'),
-                TextField(controller: quantityTextEditingCtrl),
+                Text('Quantity*'),
+                TextField(
+                  controller: quantityTextEditingCtrl,
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 14,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                  ),
+                ),
               ],
             ),
+
+            SizedBox(height: 16),
+
+            //! supplier
             Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text("Supplier(Optional)"),
-                TextField(controller: supplierTextEditingCtrl),
+                TextField(
+                  controller: supplierTextEditingCtrl,
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 14,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                  ),
+                ),
               ],
             ),
+
+            SizedBox(height: 16),
+
+            //! notes
             Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text("Notes(Optional)"),
-                TextField(controller: notesTextEditingCtrl),
+                TextField(
+                  controller: notesTextEditingCtrl,
+                  maxLines: 3,
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.all(12),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                  ),
+                ),
               ],
             ),
+            SizedBox(height: 16),
             Row(
               children: [
                 Expanded(
@@ -133,7 +270,7 @@ class EditProductState extends ConsumerState<EditProduct> {
                     child: const Text("Cancel"),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 16),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () {},
