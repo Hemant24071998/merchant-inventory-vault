@@ -32,6 +32,8 @@ class Product {
   final DateTime lastUpdated;
   @HiveField(10)
   final String? notes;
+  @HiveField(11)
+  final String? imagePath;
 
   Product({
     required this.id,
@@ -43,6 +45,7 @@ class Product {
     required this.addedOn,
     required this.lastUpdated,
     this.notes, // optional
+    this.imagePath, // optional
     required this.sellingPrice,
     required this.unit,
   });

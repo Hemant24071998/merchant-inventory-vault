@@ -211,4 +211,24 @@ PRESENTATION
       3. purchase price  and selling price in same row  with two distinct text fields.
       4.quantity,supplier and notes as labels along with respective fields. 
     c. two buttons on foot is cancel on left and update product on right.
+
+-c. Addition of camera api as my app woud need product images to display but i am makign it optional depends upon User,
+but also coudl eb edited and liek used by caera or file folder to upload. 
+  -> Architecture is  user-> file.
+  -> User clicks button of camera when add/edit happens.
+             │
+             │image picker(it could be camera or gallery)
+             ▼
+      images gets picked(xfile? using pickiamge())
+             │
+             │ save the copy locally
+             ▼
+       string image path`
+             │
+             │
+             ▼
+        product.imagepath(null-> placeholder if not null image.file())
+             │
+             ▼
+            hive
      
