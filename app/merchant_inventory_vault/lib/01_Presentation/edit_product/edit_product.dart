@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 //import 'package:merchant_inventory_vault/01_Presentation/product_details/product_details.dart';
 //simport 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
@@ -7,13 +8,16 @@ import 'package:merchant_inventory_vault/04-data/model/product.dart';
 
 class EditProduct extends ConsumerStatefulWidget {
   final int productId;
+
   const EditProduct({super.key, required this.productId});
+
   @override
   EditProductState createState() => EditProductState();
 }
 
 class EditProductState extends ConsumerState<EditProduct> {
   Product? product;
+
   final productNameTextEditingCtrl = TextEditingController();
   final purchasePriceTextEditingCtrl = TextEditingController();
   final sellingPriceTextEditingCtrl = TextEditingController();
@@ -22,6 +26,7 @@ class EditProductState extends ConsumerState<EditProduct> {
   final notesTextEditingCtrl = TextEditingController();
 
   List<String> categories = ['Flour', 'Oil', 'Spices', 'Noodles', 'Soap'];
+
   @override
   void dispose() {
     productNameTextEditingCtrl.dispose();
@@ -35,6 +40,7 @@ class EditProductState extends ConsumerState<EditProduct> {
   }
 
   String? selectedCategory;
+
   @override
   void initState() {
     //
@@ -63,31 +69,32 @@ class EditProductState extends ConsumerState<EditProduct> {
       ),
 
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsets.all(16.r),
         child: Column(
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(8.r),
                   child: Image.asset(
                     'assets/images/flour.jpg',
-                    height: 80,
-                    width: 80,
+                    height: 80.h,
+                    width: 80.w,
                     fit: BoxFit.contain,
                   ),
                 ),
 
-                SizedBox(width: 16),
+                SizedBox(width: 16.w),
+
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         "Ashirvad aatta 1kg",
-                        style: const TextStyle(
-                          fontSize: 18,
+                        style: TextStyle(
+                          fontSize: 18.sp,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -98,30 +105,37 @@ class EditProductState extends ConsumerState<EditProduct> {
             ),
 
             //! product name
-            SizedBox(height: 10),
+            SizedBox(height: 10.h),
+
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Product Name*',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-                const SizedBox(height: 6),
+
+                SizedBox(height: 6.h),
+
                 TextField(
                   controller: productNameTextEditingCtrl,
                   decoration: InputDecoration(
                     contentPadding: EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 14,
+                      horizontal: 12.w,
+                      vertical: 14.h,
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(6),
+                      borderRadius: BorderRadius.circular(6.r),
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 10),
+
+            SizedBox(height: 10.h),
 
             //! category
             Column(
@@ -129,17 +143,21 @@ class EditProductState extends ConsumerState<EditProduct> {
               children: [
                 Text(
                   "Category*",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13.sp,
+                  ),
                 ),
+
                 DropdownButtonFormField<String>(
                   initialValue: selectedCategory,
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(6),
+                      borderRadius: BorderRadius.circular(6.r),
                     ),
                     contentPadding: EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
+                      horizontal: 12.w,
+                      vertical: 10.h,
                     ),
                   ),
                   items: categories.map((String targetcategory) {
@@ -157,7 +175,7 @@ class EditProductState extends ConsumerState<EditProduct> {
               ],
             ),
 
-            SizedBox(height: 10),
+            SizedBox(height: 10.h),
 
             // ! purchase+selling price
             Row(
@@ -170,10 +188,12 @@ class EditProductState extends ConsumerState<EditProduct> {
                         "Purchase Price*",
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 13,
+                          fontSize: 13.sp,
                         ),
                       ),
-                      const SizedBox(height: 6),
+
+                      SizedBox(height: 6.h),
+
                       TextField(
                         controller: purchasePriceTextEditingCtrl,
                         keyboardType: TextInputType.numberWithOptions(
@@ -181,11 +201,11 @@ class EditProductState extends ConsumerState<EditProduct> {
                         ),
                         decoration: InputDecoration(
                           contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 14,
+                            horizontal: 12.w,
+                            vertical: 14.h,
                           ),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(6),
+                            borderRadius: BorderRadius.circular(6.r),
                           ),
                         ),
                       ),
@@ -193,7 +213,7 @@ class EditProductState extends ConsumerState<EditProduct> {
                   ),
                 ),
 
-                const SizedBox(width: 16),
+                SizedBox(width: 16.w),
 
                 Expanded(
                   child: Column(
@@ -203,10 +223,12 @@ class EditProductState extends ConsumerState<EditProduct> {
                         'Selling Price*',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 13,
+                          fontSize: 13.sp,
                         ),
                       ),
-                      const SizedBox(height: 6),
+
+                      SizedBox(height: 6.h),
+
                       TextField(
                         controller: sellingPriceTextEditingCtrl,
                         keyboardType: TextInputType.numberWithOptions(
@@ -214,11 +236,11 @@ class EditProductState extends ConsumerState<EditProduct> {
                         ),
                         decoration: InputDecoration(
                           contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 14,
+                            horizontal: 12.w,
+                            vertical: 14.h,
                           ),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(6),
+                            borderRadius: BorderRadius.circular(6.r),
                           ),
                         ),
                       ),
@@ -227,7 +249,8 @@ class EditProductState extends ConsumerState<EditProduct> {
                 ),
               ],
             ),
-            SizedBox(height: 10),
+
+            SizedBox(height: 10.h),
 
             //! quantity
             Column(
@@ -235,26 +258,31 @@ class EditProductState extends ConsumerState<EditProduct> {
               children: [
                 Text(
                   'Quantity*',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13.sp,
+                  ),
                 ),
-                const SizedBox(height: 6),
+
+                SizedBox(height: 6.h),
+
                 TextField(
                   controller: quantityTextEditingCtrl,
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     contentPadding: EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 14,
+                      horizontal: 12.w,
+                      vertical: 14.h,
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(6),
+                      borderRadius: BorderRadius.circular(6.r),
                     ),
                   ),
                 ),
               ],
             ),
 
-            SizedBox(height: 10),
+            SizedBox(height: 10.h),
 
             //! supplier
             Column(
@@ -262,25 +290,30 @@ class EditProductState extends ConsumerState<EditProduct> {
               children: [
                 Text(
                   "Supplier(Optional)",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13.sp,
+                  ),
                 ),
-                const SizedBox(height: 6),
+
+                SizedBox(height: 6.h),
+
                 TextField(
                   controller: supplierTextEditingCtrl,
                   decoration: InputDecoration(
                     contentPadding: EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 14,
+                      horizontal: 12.w,
+                      vertical: 14.h,
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(6),
+                      borderRadius: BorderRadius.circular(6.r),
                     ),
                   ),
                 ),
               ],
             ),
 
-            SizedBox(height: 10),
+            SizedBox(height: 10.h),
 
             //! notes
             Column(
@@ -288,34 +321,40 @@ class EditProductState extends ConsumerState<EditProduct> {
               children: [
                 Text(
                   "Notes(Optional)",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13.sp,
+                  ),
                 ),
+
                 TextField(
                   controller: notesTextEditingCtrl,
                   maxLines: 2,
                   decoration: InputDecoration(
-                    contentPadding: EdgeInsets.all(12),
+                    contentPadding: EdgeInsets.all(12.r),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(6),
+                      borderRadius: BorderRadius.circular(6.r),
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 20),
+
+            SizedBox(height: 20.h),
+
             //! Buttons
             Row(
               children: [
                 Expanded(
                   child: SizedBox(
-                    height: 48,
+                    height: 48.h,
                     child: OutlinedButton(
                       onPressed: () {
                         Navigator.pop(context);
                       },
                       style: OutlinedButton.styleFrom(
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(8.r),
                         ),
                       ),
                       child: const Text('Cancel'),
@@ -327,12 +366,12 @@ class EditProductState extends ConsumerState<EditProduct> {
 
                 Expanded(
                   child: SizedBox(
-                    height: 48,
+                    height: 48.h,
                     child: ElevatedButton(
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(8.r),
                         ),
                       ),
                       child: const Text('Update Product'),

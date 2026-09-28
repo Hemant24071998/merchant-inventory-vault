@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:flutter_screenutil/flutter_screenutil.dart";
 
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 
@@ -10,6 +11,7 @@ class ProductDetails extends ConsumerWidget {
   final int productId;
 
   const ProductDetails({super.key, required this.productId});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // final product = ref
@@ -21,11 +23,11 @@ class ProductDetails extends ConsumerWidget {
           onPressed: () {
             // back button
           },
-          icon: Icon(Icons.arrow_back, fontWeight: FontWeight.bold, size: 32),
+          icon: Icon(Icons.arrow_back, fontWeight: FontWeight.bold, size: 32.r),
         ),
         title: Text(
           "Product Details",
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24.sp),
         ),
         centerTitle: true,
         // linking edit icon to edit product page
@@ -34,7 +36,7 @@ class ProductDetails extends ConsumerWidget {
             onPressed: () {
               // edit button linking
             },
-            icon: Icon(Icons.edit, fontWeight: FontWeight.bold, size: 32),
+            icon: Icon(Icons.edit, fontWeight: FontWeight.bold, size: 32.r),
           ),
         ],
       ),
@@ -42,7 +44,7 @@ class ProductDetails extends ConsumerWidget {
       // BODY WILL BE DIVIDED INTO THREE SECTIONS FIRS SECTION IS IMAGE AND PRODUCT NAME AND CONTENTS.
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(10),
+          padding: EdgeInsets.all(10.r),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -50,11 +52,11 @@ class ProductDetails extends ConsumerWidget {
                 children: [
                   Image.asset(
                     'assets/images/flour.jpg',
-                    height: 120,
-                    width: 120,
+                    height: 120.h,
+                    width: 120.w,
                     fit: BoxFit.fill,
                   ),
-                  const SizedBox(width: 16),
+                  SizedBox(width: 16.w),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -63,31 +65,31 @@ class ProductDetails extends ConsumerWidget {
                         "Ashirvad Atta 1kg",
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 20,
+                          fontSize: 20.sp,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8.h),
                       Text(
                         "Category: Flour",
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 16.sp,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8.h),
                       Text(
                         "Stock: 25",
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 16.sp,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8.h),
                       Text(
                         "₹40",
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
-                          fontSize: 18,
+                          fontSize: 18.sp,
                           color: Colors.green,
                         ),
                       ),
@@ -95,46 +97,45 @@ class ProductDetails extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
+
+              SizedBox(height: 20.h),
               const Divider(),
-              const SizedBox(height: 12),
+              SizedBox(height: 12.h),
+
               Text(
                 "Product Information",
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600),
               ),
 
-              const SizedBox(height: 12),
+              SizedBox(height: 12.h),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [const Text("Purchase price"), const Text("₹32.00")],
               ),
 
-              const SizedBox(height: 8),
+              SizedBox(height: 8.h),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [const Text("Selling Price"), const Text("₹40.00")],
               ),
 
-              const SizedBox(height: 8),
+              SizedBox(height: 8.h),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [const Text("Supplier"), const Text("ITC Limited")],
               ),
 
-              const SizedBox(height: 8),
+              SizedBox(height: 8.h),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [const Text("Added On"), const Text("01 Aug 2024")],
               ),
 
-              const SizedBox(height: 8),
+              SizedBox(height: 8.h),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -144,7 +145,7 @@ class ProductDetails extends ConsumerWidget {
                 ],
               ),
 
-              const SizedBox(height: 8),
+              SizedBox(height: 8.h),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
