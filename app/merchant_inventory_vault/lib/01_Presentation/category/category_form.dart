@@ -1,0 +1,180 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'package:image_picker/image_picker.dart';
+
+class CategoryForm extends ConsumerStatefulWidget {
+  final int? categoryId;
+
+  const CategoryForm({super.key, this.categoryId});
+
+  @override
+  CategoryFormState createState() => CategoryFormState();
+}
+
+class CategoryFormState extends ConsumerState<CategoryForm> {
+  final categoryNameTextEditingCtrl = TextEditingController();
+  final descriptionTextEditingCtrl = TextEditingController();
+
+  String? selectedIcon;
+
+  @override
+  Widget build(BuildContext context) {
+    // TODO: implement build
+    return Scaffold(
+      appBar: AppBar(
+        leading: Icon(Icons.arrow_back_outlined),
+        title: Text(
+          "Add/Edit Category",
+          textAlign: TextAlign.center,
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
+      ),
+
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+        child: Column(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Category Name",
+
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16.sp,
+                  ),
+                ),
+                SizedBox(height: 5.h),
+                TextField(
+                  controller: categoryNameTextEditingCtrl,
+                  decoration: InputDecoration(
+                    hint: Text("Flour"),
+                    contentPadding: EdgeInsets.symmetric(
+                      vertical: 15.0.h,
+                      horizontal: 15.0.w,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(6.r),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 15.h),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Description(Optional)",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16.sp,
+                  ),
+                ),
+                SizedBox(height: 3.h),
+                TextField(
+                  controller: descriptionTextEditingCtrl,
+                  decoration: InputDecoration(
+                    hint: Text("All Types of flour products"),
+                    contentPadding: EdgeInsets.symmetric(
+                      vertical: 15.0.h,
+                      horizontal: 15.0.w,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(6.r),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 10.h),
+
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "choose icon",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16.sp,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 16.h),
+            GridView.count(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisCount: 5,
+              crossAxisSpacing: 12.w,
+              mainAxisSpacing: 12.h,
+              childAspectRatio: 1.0,
+              children: [
+                Image.asset('assets/Category_icons_v1/wheat_icon_128x128.png'),
+                Image.asset('assets/Category_icons_v1/leaf_green.png'),
+                Image.asset('assets/Category_icons_v1/carrot_orange.png'),
+                Image.asset('assets/Category_icons_v1/cart_blue.png'),
+                Image.asset('assets/Category_icons_v1/chef_green.png'),
+                Image.asset('assets/Category_icons_v1/grain_orange.png'),
+                Image.asset('assets/Category_icons_v1/can_green.png'),
+                Image.asset('assets/Category_icons_v1/jar_purple.png'),
+                Image.asset('assets/Category_icons_v1/bottle_orange.png'),
+                Image.asset('assets/Category_icons_v1/fish_blue.png'),
+                Image.asset('assets/Category_icons_v1/meat_red.png'),
+                Image.asset('assets/Category_icons_v1/cupcake_pink.png'),
+                Image.asset('assets/Category_icons_v1/gift_purple.png'),
+                Image.asset('assets/Category_icons_v1/snack_orange.png'),
+                Image.asset('assets/Category_icons_v1/cup_green.png'),
+                Image.asset('assets/Category_icons_v1/apple_green.png'),
+                Image.asset('assets/Category_icons_v1/candy_pink.png'),
+                Image.asset('assets/Category_icons_v1/snowflake_blue.png'),
+                Image.asset('assets/Category_icons_v1/paw_brown.png'),
+                Image.asset('assets/Category_icons_v1/trash_red.png'),
+              ],
+            ),
+            SizedBox(height: 30.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    height: 48.h,
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                      ),
+                      child: const Text('Cancel'),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: SizedBox(
+                    height: 48.h,
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                      ),
+                      child: const Text('Save Category'),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -4,6 +4,7 @@ import 'package:merchant_inventory_vault/01_Presentation/edit_product/edit_produ
 import 'package:merchant_inventory_vault/01_Presentation/product_details/product_details.dart';
 import '01_Presentation/Add_product/add_product.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '01_Presentation/category/category_form.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,7 +23,7 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Inventory App',
-          home: const AddProduct(),
+          home: const CategoryForm(),
         );
       },
     );
