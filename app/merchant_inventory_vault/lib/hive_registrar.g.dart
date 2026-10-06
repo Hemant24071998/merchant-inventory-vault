@@ -7,12 +7,14 @@ import 'package:merchant_inventory_vault/04-data/model/product.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
+    registerAdapter(CategoryAdapter());
     registerAdapter(ProductAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
+    registerAdapter(CategoryAdapter());
     registerAdapter(ProductAdapter());
   }
 }

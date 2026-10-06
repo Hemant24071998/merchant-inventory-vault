@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:hive_ce/hive.dart';
 
 // unit.dart import
@@ -17,7 +19,7 @@ class Product {
   @HiveField(2)
   final String name;
   @HiveField(3)
-  final String category;
+  final int categoryId;
   @HiveField(4)
   final Unit unit;
   @HiveField(5)
@@ -39,7 +41,7 @@ class Product {
     required this.id,
     required this.quantity,
     required this.name,
-    required this.category,
+    required this.categoryId,
     required this.costPrice,
     this.supplier, // optional
     required this.addedOn,
@@ -48,5 +50,24 @@ class Product {
     this.imagePath, // optional
     required this.sellingPrice,
     required this.unit,
+  });
+}
+// for category
+
+@HiveType(typeId: 1)
+class Category {
+  @HiveField(0)
+  final int id;
+  @HiveField(1)
+  final String name;
+  @HiveField(2)
+  final String? description;
+  @HiveField(3)
+  final String iconName;
+  Category({
+    required this.id,
+    required this.name,
+    this.description,
+    required this.iconName,
   });
 }
