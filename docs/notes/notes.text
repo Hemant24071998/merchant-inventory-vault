@@ -232,3 +232,6 @@ but also coudl eb edited and liek used by caera or file folder to upload.
              ▼
             hive
      
+
+CATEGPRY FORM ARCHITECTURAL FLOW 
+1. Catgeory form-> creation of int id, string name important, string description can be void and iconame most important. 

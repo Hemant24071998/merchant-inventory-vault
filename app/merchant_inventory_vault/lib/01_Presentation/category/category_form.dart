@@ -40,12 +40,26 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Category Name",
-
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16.sp,
+                RichText(
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: 'Category',
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      TextSpan(
+                        text: '*',
+                        style: TextStyle(
+                          color: Colors.red,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16.sp,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 SizedBox(height: 5.h),
@@ -145,13 +159,24 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                   child: SizedBox(
                     height: 48.h,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
                       style: ElevatedButton.styleFrom(
+                        side: BorderSide(color: const Color(0xffcbd5e1)),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8.r),
                         ),
                       ),
-                      child: const Text('Cancel'),
+                      child: Text(
+                        'Cancel',
+                        style: TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight:
+                              FontWeight.w600, // Semi-bold typography look
+                          letterSpacing: 0.2,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -160,13 +185,27 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                   child: SizedBox(
                     height: 48.h,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        // submission of  catgeory name,icon name,desciprition
+                      },
                       style: ElevatedButton.styleFrom(
+                        side: BorderSide(color: const Color(0xffcbd5e1)),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8.r),
                         ),
+                        backgroundColor: const Color(0xff2563eb),
+                        foregroundColor: Colors.white,
+                        elevation: 0,
                       ),
-                      child: const Text('Save Category'),
+                      child: Text(
+                        'Save Category',
+                        style: TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight:
+                              FontWeight.w600, // Semi-bold typography look
+                          letterSpacing: 0.2,
+                        ),
+                      ),
                     ),
                   ),
                 ),
