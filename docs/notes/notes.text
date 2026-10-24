@@ -50,7 +50,7 @@ Product
 │
 ├── id            → int
 ├── name          → string
-├── category      → string
+├── category.id      → int
 ├── quantity      → int
 ├── unit          → peices/kg/ltr -> enum(unit.dart file only)
 ├── costPrice     → double int 

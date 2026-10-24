@@ -8,3 +8,7 @@ import "package:merchant_inventory_vault/04-data/model/product.dart";
 Future<Box<Product>> producBox() async {
   return await Hive.openBox<Product>('product');
 }
+
+Future<Box<Category>> categoryBox() async {
+  return await Hive.openBox<Category>('category');
+}

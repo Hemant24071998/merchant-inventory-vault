@@ -55,7 +55,7 @@ class ProductViewModel extends Notifier<List<Product>> {
     }
   }
 
-  List<Product> getAllProducts() {
+  List<Product>? getAllProducts() {
     return productrepo.getAllProduct();
   }
 }

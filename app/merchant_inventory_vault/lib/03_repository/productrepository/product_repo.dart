@@ -32,4 +32,3 @@ List<Product> getAllProduct() {
   final box = Hive.box<Product>('product');
   return box.values.toList();
 }
-
