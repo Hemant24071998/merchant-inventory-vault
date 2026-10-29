@@ -13,7 +13,7 @@ part 'product.g.dart';
 @HiveType(typeId: 0)
 class Product {
   @HiveField(0)
-  final int id;
+  final String id;
   @HiveField(1)
   final int quantity;
   @HiveField(2)
@@ -57,7 +57,7 @@ class Product {
 @HiveType(typeId: 1)
 class Category {
   @HiveField(0)
-  final int id;
+  final String id;
   @HiveField(1)
   final String name;
   @HiveField(2)

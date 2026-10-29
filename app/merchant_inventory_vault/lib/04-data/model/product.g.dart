@@ -17,10 +17,10 @@ class ProductAdapter extends TypeAdapter<Product> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return Product(
-      id: (fields[0] as num).toInt(),
+      id: (fields[0] as num).toString(),
       quantity: (fields[1] as num).toInt(),
       name: fields[2] as String,
-      categoryId: fields[3] as int,
+      categoryId: (fields[3] as num).toInt(),
       costPrice: (fields[5] as num).toDouble(),
       supplier: fields[7] as String?,
       addedOn: fields[8] as DateTime,
@@ -84,7 +84,7 @@ class CategoryAdapter extends TypeAdapter<Category> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return Category(
-      id: (fields[0] as num).toInt(),
+      id: (fields[0] as num).toString(),
       name: fields[1] as String,
       description: fields[2] as String?,
       iconName: fields[3] as String,
