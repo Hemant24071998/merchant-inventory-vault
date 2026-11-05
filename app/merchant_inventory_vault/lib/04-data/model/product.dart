@@ -19,7 +19,7 @@ class Product {
   @HiveField(2)
   final String name;
   @HiveField(3)
-  final int categoryId;
+  final String categoryId;
   @HiveField(4)
   final Unit unit;
   @HiveField(5)

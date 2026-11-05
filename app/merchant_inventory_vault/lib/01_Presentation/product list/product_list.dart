@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
+
+// packages for connecion
 import 'package:merchant_inventory_vault/01_Presentation/product list/product_card.dart';
+import 'package:merchant_inventory_vault/01_Presentation/Add_product/add_product.dart';
 
 class ProductList extends ConsumerWidget {
   const ProductList({super.key});
@@ -64,7 +67,12 @@ class ProductList extends ConsumerWidget {
         floatingActionButton: FloatingActionButton(
           backgroundColor: Colors.blue[900],
           shape: CircleBorder(),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const AddProduct()),
+            );
+          },
           child: Icon(Icons.add, color: Colors.white),
         ),
       ),

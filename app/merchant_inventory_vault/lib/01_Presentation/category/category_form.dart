@@ -188,9 +188,40 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                     height: 48.h,
                     child: ElevatedButton(
                       onPressed: () async {
-                        // submission of  catgeory name,icon name,desciprition
-                        // extract valuesform the texteditig conroler first
+                        final String name = categoryNameTextEditingCtrl.text
+                            .trim();
+                        final String description = descriptionTextEditingCtrl
+                            .text
+                            .trim();
+                        final String iconName =
+                            selectedIcon ?? 'default_folder';
+
+                        if (name.isEmpty) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Category name is required.'),
+                              backgroundColor: Colors.redAccent,
+                            ),
+                          );
+                          return;
+                        }
+                        await ref
+                            .read(categoryViewModelProvider.notifier)
+                            .addCategory(
+                              name: name,
+                              description: description.isEmpty
+                                  ? null
+                                  : description,
+                              iconName: iconName,
+                            );
+
+                        if (context.mounted) {
+                          categoryNameTextEditingCtrl.clear();
+                          descriptionTextEditingCtrl.clear();
+                          Navigator.of(context).pop();
+                        }
                       },
+
                       style: ElevatedButton.styleFrom(
                         side: BorderSide(color: const Color(0xffcbd5e1)),
                         shape: RoundedRectangleBorder(

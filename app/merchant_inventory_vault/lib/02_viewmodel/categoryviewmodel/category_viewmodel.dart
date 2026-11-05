@@ -10,7 +10,6 @@ class CategoryViewModel extends Notifier<List<Category>> {
     return categoryrepo.getAllCategory();
   }
 
-  /// Adds a category by creating a fresh UUID v4 string in the business layer
   Future<void> addCategory({
     required String name,
     required String? description,
@@ -28,16 +27,13 @@ class CategoryViewModel extends Notifier<List<Category>> {
         iconName: iconName,
       );
 
-      // 3. Persist asynchronously to your Repository / Hive local disk storage
+      
       await categoryrepo.addCategory(category);
-
-      // 4. Thread-safe mutation update to notify listeners reactively across UI
       state = [
         ...state.where((existing) => existing.id != category.id),
         category,
       ];
     } catch (e) {
-      // Production best practice: Catch, log, or pipe error configurations down to a UI notification stream
       ("Error creating category: $e");
     }
   }
