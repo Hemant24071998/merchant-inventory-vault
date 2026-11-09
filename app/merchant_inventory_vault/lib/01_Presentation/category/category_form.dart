@@ -206,7 +206,7 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                           return;
                         }
                         await ref
-                            .read(categoryViewModelProvider.notifier)
+                            .read(categoryViewModelNotifier.notifier)
                             .addCategory(
                               name: name,
                               description: description.isEmpty

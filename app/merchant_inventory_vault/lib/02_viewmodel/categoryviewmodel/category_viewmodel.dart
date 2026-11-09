@@ -27,7 +27,6 @@ class CategoryViewModel extends Notifier<List<Category>> {
         iconName: iconName,
       );
 
-      
       await categoryrepo.addCategory(category);
       state = [
         ...state.where((existing) => existing.id != category.id),
@@ -65,7 +64,7 @@ class CategoryViewModel extends Notifier<List<Category>> {
 }
 
 // 5. Global access configuration declaration (Verify the provider name matches this reference)
-final categoryViewModelProvider =
+final categoryViewModelNotifier =
     NotifierProvider<CategoryViewModel, List<Category>>(() {
       return CategoryViewModel();
     });

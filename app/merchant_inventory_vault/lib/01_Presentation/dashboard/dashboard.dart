@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import 'package:merchant_inventory_vault/01_Presentation/footer/bottom_nav_bar.dart';
+
 class Dashbord extends ConsumerWidget {
   const Dashbord({super.key});
   @override
@@ -300,6 +302,12 @@ class Dashbord extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: 1, // Products tab
+        onTap: (index) {
+          // Page navigation will be connected here.
+        },
       ),
     );
   }

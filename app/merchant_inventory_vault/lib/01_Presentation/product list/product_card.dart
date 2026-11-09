@@ -1,11 +1,53 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:merchant_inventory_vault/01_Presentation/edit_product/edit_product.dart';
 // this card is to be linking up with roduct catalogue and the catalogue.
 
+// import viewmodel
+import 'package:merchant_inventory_vault/04-data/model/product.dart';
+import 'package:merchant_inventory_vault/01_Presentation/widgets/product_image.dart';
+import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
+
 class ProductCard extends ConsumerWidget {
-  const ProductCard({super.key});
+  final Product product;
+  final Category category;
+
+  const ProductCard({super.key, required this.product, required this.category});
+
+  Future<void> showDeleteDialog(BuildContext context, WidgetRef ref) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Delete Product?'),
+          content: Text('Are you sure you want to delete ${product.name}?'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, false);
+              },
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, true);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('Delete'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirm == true && context.mounted) {
+      await ref.read(productViewModelNotifier.notifier).deleteProduct(product);
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -16,15 +58,12 @@ class ProductCard extends ConsumerWidget {
         child: Row(
           children: [
             // the clip goes around the image only
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
-              child: Image.asset(
-                'assets/images/flour.jpg',
-                width: 70.r,
-                height: 70.r,
-                fit: BoxFit.cover,
-                cacheWidth: 140,
-              ),
+            ProductImage(
+              imagePath: product.imagePath,
+              width: 70.r,
+              height: 70.r,
+              borderRadius: 8,
+              fit: BoxFit.cover,
             ),
             SizedBox(width: 12.w),
 
@@ -34,7 +73,7 @@ class ProductCard extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Aashirvaad Atta 1kg',
+                    product.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -44,12 +83,12 @@ class ProductCard extends ConsumerWidget {
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    'Category: Flour',
+                    category.name,
                     style: TextStyle(fontSize: 13.sp, color: Colors.grey[700]),
                   ),
                   SizedBox(height: 2.h),
                   Text(
-                    'Stock: 25',
+                    'Stock: ${product.quantity} ${product.unit.name}',
                     style: TextStyle(fontSize: 13.sp, color: Colors.grey[700]),
                   ),
                 ],
@@ -72,8 +111,16 @@ class ProductCard extends ConsumerWidget {
                       onSelected: (value) {
                         if (value == 'edit') {
                           // edit page
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  EditProduct(product: product),
+                            ),
+                          );
                         } else {
                           // confirm dialog, then delete
+                          showDeleteDialog(context, ref);
                         }
                       },
                       itemBuilder: (context) => const [
@@ -83,7 +130,7 @@ class ProductCard extends ConsumerWidget {
                     ),
                   ),
                   Text(
-                    '₹40.00',
+                    '₹ ${product.costPrice}',
                     style: TextStyle(
                       color: Colors.green,
                       fontWeight: FontWeight.bold,

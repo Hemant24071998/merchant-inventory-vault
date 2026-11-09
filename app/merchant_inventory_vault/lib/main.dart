@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '01_Presentation/category/categories.dart';
-import '01_Presentation/footer/bottom_nav_bar.dart';
-import '01_Presentation/dashboard/dashboard.dart';
-import '01_Presentation/Add_product/add_product.dart';
+import 'package:merchant_inventory_vault/01_Presentation/Add_product/add_product.dart';
+import 'package:merchant_inventory_vault/01_Presentation/category/categories.dart';
+import 'package:merchant_inventory_vault/01_Presentation/edit_product/edit_product.dart';
+import 'package:merchant_inventory_vault/01_Presentation/product%20list/product_list.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -22,8 +23,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Inventory App',
-          home: Scaffold(body: AddProduct()),
+          home: const Scaffold(body: EditProduct()),
         );
       },
     );

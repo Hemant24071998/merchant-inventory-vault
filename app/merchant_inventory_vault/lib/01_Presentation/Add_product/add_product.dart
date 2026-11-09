@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dotted_border/dotted_border.dart';
 
-import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category_viewmodel.dart';
-import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 import 'package:merchant_inventory_vault/04-data/model/unit.dart';
 
 const Color _navy = Color(0xFF101C50);
@@ -55,14 +52,14 @@ InputDecoration _fieldDecoration({
   );
 }
 
-class AddProduct extends ConsumerStatefulWidget {
+class AddProduct extends StatefulWidget {
   const AddProduct({super.key});
 
   @override
-  ConsumerState<AddProduct> createState() => _AddProductState();
+  State<AddProduct> createState() => _AddProductState();
 }
 
-class _AddProductState extends ConsumerState<AddProduct> {
+class _AddProductState extends State<AddProduct> {
   // Text Editing Controllers
   final productNameTextCtrl = TextEditingController();
   final purchasePriceTextCtrl = TextEditingController();
@@ -72,7 +69,17 @@ class _AddProductState extends ConsumerState<AddProduct> {
   final supplierTextCtrl = TextEditingController();
   final notesTextCtrl = TextEditingController();
 
-  // Selected Category ID
+  // Temporary categories for UI preview only.
+  // These are not connected to Hive.
+  static const List<Map<String, String>> _previewCategories = [
+    {'id': 'preview_grocery', 'name': 'Grocery'},
+    {'id': 'preview_beverages', 'name': 'Beverages'},
+    {'id': 'preview_dairy', 'name': 'Dairy'},
+    {'id': 'preview_snacks', 'name': 'Snacks'},
+    {'id': 'preview_personal_care', 'name': 'Personal Care'},
+    {'id': 'preview_household', 'name': 'Household'},
+  ];
+
   String? selectedCategoryId;
 
   @override
@@ -106,7 +113,7 @@ class _AddProductState extends ConsumerState<AddProduct> {
     return Icon(icon, size: 19.r, color: _muted);
   }
 
-  // Convert entered unit text into Unit enum
+  // Convert entered unit text into Unit enum.
   Unit? _getSelectedUnit(String value) {
     final input = value.trim().toLowerCase();
 
@@ -121,9 +128,6 @@ class _AddProductState extends ConsumerState<AddProduct> {
 
   @override
   Widget build(BuildContext context) {
-    // Get actual Category objects from Riverpod
-    final categories = ref.watch(categoryViewModelProvider);
-
     return Scaffold(
       backgroundColor: _background,
 
@@ -243,7 +247,6 @@ class _AddProductState extends ConsumerState<AddProduct> {
             DropdownButtonFormField<String>(
               initialValue: selectedCategoryId,
               isExpanded: true,
-
               menuMaxHeight: 280.h,
               borderRadius: BorderRadius.circular(12.r),
               dropdownColor: Colors.white,
@@ -254,13 +257,12 @@ class _AddProductState extends ConsumerState<AddProduct> {
                 prefixIcon: _fieldIcon(Icons.grid_view_rounded),
               ),
 
-              // Category ID is the dropdown value.
-              // Category name is displayed to the user.
-              items: categories.map((category) {
+              // Temporary category options.
+              items: _previewCategories.map((category) {
                 return DropdownMenuItem<String>(
-                  value: category.id,
+                  value: category['id'],
                   child: Text(
-                    category.name,
+                    category['name']!,
                     style: TextStyle(
                       fontSize: 13.sp,
                       color: const Color(0xFF101C50),
@@ -455,8 +457,10 @@ class _AddProductState extends ConsumerState<AddProduct> {
                 child: SizedBox(
                   height: 46.h,
                   child: ElevatedButton(
-                    onPressed: () async {
-                      // Read text fields
+                    onPressed: () {
+                      // Read and validate form fields.
+                      // No Hive or repository operation is performed.
+
                       final String name = productNameTextCtrl.text.trim();
 
                       final double? costPrice = double.tryParse(
@@ -471,14 +475,8 @@ class _AddProductState extends ConsumerState<AddProduct> {
                         quantityTextCtrl.text.trim(),
                       );
 
-                      final String supplier = supplierTextCtrl.text.trim();
-
-                      final String notes = notesTextCtrl.text.trim();
-
-                      // Selected Category UUID
                       final String? categoryId = selectedCategoryId;
 
-                      // Selected Unit
                       final Unit? selectedUnit = _getSelectedUnit(
                         unitTextCtrl.text,
                       );
@@ -498,38 +496,17 @@ class _AddProductState extends ConsumerState<AddProduct> {
                             backgroundColor: Colors.redAccent,
                           ),
                         );
-
                         return;
                       }
 
-                      // Add Product through Riverpod
-                      try {
-                        await ref
-                            .read(productViewModelNotifier.notifier)
-                            .addProduct(
-                              name: name,
-                              categoryId: categoryId,
-                              quantity: quantity,
-                              unit: selectedUnit,
-                              costPrice: costPrice,
-                              sellingPrice: sellingPrice,
-                              supplier: supplier.isEmpty ? null : supplier,
-                              notes: notes.isEmpty ? null : notes,
-                            );
-
-                        if (context.mounted) {
-                          Navigator.of(context).pop();
-                        }
-                      } catch (e) {
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text('Failed to add product: $e'),
-                              backgroundColor: Colors.redAccent,
-                            ),
-                          );
-                        }
-                      }
+                      // Saving is disabled during UI preview.
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'UI preview only: product was not saved.',
+                          ),
+                        ),
+                      );
                     },
 
                     style: ElevatedButton.styleFrom(
