@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:merchant_inventory_vault/01_Presentation/category/category_form.dart';
 import 'category_card.dart';
+
+import 'package:merchant_inventory_vault/01_Presentation/footer/bottom_nav_bar.dart';
 
 class Categories extends ConsumerWidget {
   const Categories({super.key});
@@ -56,6 +59,24 @@ class Categories extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Colors.blue[900],
+        shape: CircleBorder(),
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const CategoryForm()),
+          );
+        },
+        child: Icon(Icons.add, color: Colors.white),
+      ),
+
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: 1, // Products tab
+        onTap: (index) {
+          // Page navigation will be connected here.
+        },
       ),
     );
   }

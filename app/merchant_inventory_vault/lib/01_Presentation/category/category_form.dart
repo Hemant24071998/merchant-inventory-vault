@@ -2,12 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:image_picker/image_picker.dart';
+// view model
+import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category_viewmodel.dart';
+import 'package:merchant_inventory_vault/03_repository/categoryrepository/category_repo.dart';
 
 class CategoryForm extends ConsumerStatefulWidget {
-  final int? categoryId;
+  final int? categoryid;
 
-  const CategoryForm({super.key, this.categoryId});
+  const CategoryForm({super.key, this.categoryid});
 
   @override
   CategoryFormState createState() => CategoryFormState();
@@ -26,7 +28,7 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
       appBar: AppBar(
         leading: Icon(Icons.arrow_back_outlined),
         title: Text(
-          "Add/Edit Category",
+          "Add Category",
           textAlign: TextAlign.center,
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
@@ -185,9 +187,41 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                   child: SizedBox(
                     height: 48.h,
                     child: ElevatedButton(
-                      onPressed: () {
-                        // submission of  catgeory name,icon name,desciprition
+                      onPressed: () async {
+                        final String name = categoryNameTextEditingCtrl.text
+                            .trim();
+                        final String description = descriptionTextEditingCtrl
+                            .text
+                            .trim();
+                        final String iconName =
+                            selectedIcon ?? 'default_folder';
+
+                        if (name.isEmpty) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Category name is required.'),
+                              backgroundColor: Colors.redAccent,
+                            ),
+                          );
+                          return;
+                        }
+                        await ref
+                            .read(categoryViewModelNotifier.notifier)
+                            .addCategory(
+                              name: name,
+                              description: description.isEmpty
+                                  ? null
+                                  : description,
+                              iconName: iconName,
+                            );
+
+                        if (context.mounted) {
+                          categoryNameTextEditingCtrl.clear();
+                          descriptionTextEditingCtrl.clear();
+                          Navigator.of(context).pop();
+                        }
                       },
+
                       style: ElevatedButton.styleFrom(
                         side: BorderSide(color: const Color(0xffcbd5e1)),
                         shape: RoundedRectangleBorder(

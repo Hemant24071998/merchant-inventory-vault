@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
+
+// packages for connecion
 import 'package:merchant_inventory_vault/01_Presentation/product list/product_card.dart';
+import 'package:merchant_inventory_vault/01_Presentation/Add_product/add_product.dart';
+import 'package:merchant_inventory_vault/01_Presentation/footer/bottom_nav_bar.dart';
 
 class ProductList extends ConsumerWidget {
   const ProductList({super.key});
@@ -18,7 +22,7 @@ class ProductList extends ConsumerWidget {
           actions: [
             IconButton(
               onPressed: () {
-                // for sorting the product list
+                // for sorting so make sure this works
               },
               icon: Icon(Icons.filter_list_rounded),
             ),
@@ -50,22 +54,27 @@ class ProductList extends ConsumerWidget {
                 Tab(text: 'Out of stock'),
               ],
             ),
+
             // sicne we need to make sure that the product catalogue has take as much as space
             // but also there is padding
-            Expanded(
-              child: ListView.builder(
-                itemCount: 1,
-                padding: EdgeInsets.all(14.w),
-                itemBuilder: (context, index) => const ProductCard(),
-              ),
-            ),
           ],
         ),
         floatingActionButton: FloatingActionButton(
           backgroundColor: Colors.blue[900],
           shape: CircleBorder(),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const AddProduct()),
+            );
+          },
           child: Icon(Icons.add, color: Colors.white),
+        ),
+        bottomNavigationBar: BottomNavBar(
+          currentIndex: 1, // Products tab
+          onTap: (index) {
+            // Page navigation will be connected here.
+          },
         ),
       ),
     );

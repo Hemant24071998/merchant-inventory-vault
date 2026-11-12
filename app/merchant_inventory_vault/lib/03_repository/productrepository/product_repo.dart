@@ -22,7 +22,7 @@ Future<void> updateProduct(Product product) async {
 
 // get product by id
 
-Product? getProductById(int id) {
+Product? getProductById(String id) {
   final box = Hive.box<Product>('product');
   return box.get(id);
 }
