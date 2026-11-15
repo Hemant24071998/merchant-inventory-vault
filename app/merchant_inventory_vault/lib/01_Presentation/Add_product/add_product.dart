@@ -413,7 +413,7 @@ class _AddProductState extends State<AddProduct> {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.025),
+                color: Colors.black.withValues(alpha: 0.025),
                 blurRadius: 8.r,
                 offset: Offset(0, -2.h),
               ),

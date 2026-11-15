@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_picker/image_picker.dart';
 
 // packages for connecion
-import 'package:merchant_inventory_vault/01_Presentation/product list/product_card.dart';
 import 'package:merchant_inventory_vault/01_Presentation/Add_product/add_product.dart';
 import 'package:merchant_inventory_vault/01_Presentation/footer/bottom_nav_bar.dart';
 

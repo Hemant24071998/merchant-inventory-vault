@@ -28,7 +28,7 @@ class CategoryCard extends StatelessWidget {
       color: Colors.white,
       surfaceTintColor: Colors.white,
       elevation: 1,
-      shadowColor: const Color(0xFF1E293B).withOpacity(0.06),
+      shadowColor: const Color(0xFF1E293B).withValues(alpha: 0.06),
       margin: EdgeInsets.only(bottom: 12.h),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12.r),

@@ -4,7 +4,6 @@ import "package:flutter_screenutil/flutter_screenutil.dart";
 
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 import "package:merchant_inventory_vault/04-data/model/product.dart";
-import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category_viewmodel.dart';
 import 'package:merchant_inventory_vault/01_Presentation/edit_product/edit_product.dart';
 import 'package:merchant_inventory_vault/01_Presentation/widgets/product_image.dart';
 // date in dd mm yyyy formant

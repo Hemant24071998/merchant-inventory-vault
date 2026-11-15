@@ -10,5 +10,4 @@ Future<void> initializeHive() async {
   await producBox();
 }
 
-
-// 
+//

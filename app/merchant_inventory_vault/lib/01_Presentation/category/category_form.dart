@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // view model
 import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category_viewmodel.dart';
-import 'package:merchant_inventory_vault/03_repository/categoryrepository/category_repo.dart';
 
 class CategoryForm extends ConsumerStatefulWidget {
   final int? categoryid;
