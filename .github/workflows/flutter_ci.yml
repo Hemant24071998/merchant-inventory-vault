@@ -19,6 +19,10 @@ jobs:
     name: Flutter Analysis and Tests
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: app/merchant_inventory_vault
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
