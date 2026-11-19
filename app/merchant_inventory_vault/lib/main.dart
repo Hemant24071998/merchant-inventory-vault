@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:merchant_inventory_vault/01_Presentation/dashboard/dashboard.dart';
 
 import 'package:merchant_inventory_vault/01_Presentation/product%20list/product_list.dart';
+import '01_Presentation/online_product_search/online_product_search.dart';
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
