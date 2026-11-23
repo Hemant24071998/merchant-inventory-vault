@@ -5,6 +5,7 @@ import 'package:merchant_inventory_vault/01_Presentation/dashboard/dashboard.dar
 
 import 'package:merchant_inventory_vault/01_Presentation/product%20list/product_list.dart';
 import '01_Presentation/online_product_search/online_product_search.dart';
+import 'package:merchant_inventory_vault/01_Presentation/dashboard/dashboard.dart';
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
@@ -22,7 +23,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          home: const ProductList(),
+          home: const Dashbord(),
         );
       },
     );

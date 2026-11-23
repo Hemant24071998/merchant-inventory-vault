@@ -4,12 +4,43 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'package:merchant_inventory_vault/01_Presentation/footer/bottom_nav_bar.dart';
+import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
+import 'package:merchant_inventory_vault/01_Presentation/product%20list/product_list.dart';
+import 'package:merchant_inventory_vault/01_Presentation/category/categories.dart';
+import 'package:merchant_inventory_vault/05_Logic/stock_status.dart';
 
 class Dashbord extends ConsumerWidget {
   const Dashbord({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // TODO: implement build
+    final products = ref.watch(productViewModelNotifier);
+    // 1. Total inventory value (Cost Price × Quantity)
+    final totalInventoryValue = products.fold<double>(
+      0.0,
+      (sum, product) => sum + (product.costPrice * product.quantity),
+    );
+
+    // 2. Total number of products
+    final totalProducts = products.length;
+
+    // 3. Total stock quantity
+    final totalStockQuantity = products.fold<int>(
+      0,
+      (sum, product) => sum + product.quantity,
+    );
+
+    // 4. Low stock products
+    final lowStockCount = products
+        .where((product) => stockStatus(product.quantity) == StockStatus.low)
+        .length;
+
+    // 5. Out of stock products
+    final outOfStockCount = products
+        .where((product) => stockStatus(product.quantity) == StockStatus.out)
+        .length;
+
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -20,7 +51,7 @@ class Dashbord extends ConsumerWidget {
             size: 24.r,
           ),
         ),
-        title: Text("Dashboard"),
+        title: Text("Dashboard", style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
         actions: [IconButton(onPressed: () {}, icon: Icon(LucideIcons.bell))],
       ),
@@ -57,7 +88,7 @@ class Dashbord extends ConsumerWidget {
                       ),
                       SizedBox(height: 12.h),
                       Text(
-                        "₹58,420.00",
+                        "₹ $totalInventoryValue",
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
@@ -102,7 +133,7 @@ class Dashbord extends ConsumerWidget {
                             ),
                             SizedBox(height: 12.h),
                             Text(
-                              "128",
+                              "$totalProducts",
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.black,
@@ -138,7 +169,7 @@ class Dashbord extends ConsumerWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              "Total Stock(Qty)",
+                              "Total Stock",
                               style: TextStyle(
                                 color: Colors.blue,
                                 fontSize: 12.sp,
@@ -147,7 +178,7 @@ class Dashbord extends ConsumerWidget {
                             ),
                             SizedBox(height: 12.h),
                             Text(
-                              "1,246",
+                              "$totalStockQuantity",
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.black,
@@ -199,7 +230,7 @@ class Dashbord extends ConsumerWidget {
                             ),
                             SizedBox(height: 12.h),
                             Text(
-                              "12",
+                              "$lowStockCount",
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.black,
@@ -244,7 +275,7 @@ class Dashbord extends ConsumerWidget {
                             ),
                             SizedBox(height: 12.h),
                             Text(
-                              "12",
+                              "$outOfStockCount",
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.black,
@@ -304,9 +335,31 @@ class Dashbord extends ConsumerWidget {
         ),
       ),
       bottomNavigationBar: BottomNavBar(
-        currentIndex: 1, // Products tab
+        currentIndex: 0,
         onTap: (index) {
-          // Page navigation will be connected here.
+          switch (index) {
+            case 0:
+              // Already on Dashboard
+              break;
+
+            case 1:
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (_) => const ProductList()),
+              );
+              break;
+
+            case 2:
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (_) => const Categories()),
+              );
+              break;
+
+            case 3:
+              // Navigate directly to More when MorePage is created.
+              break;
+          }
         },
       ),
     );
