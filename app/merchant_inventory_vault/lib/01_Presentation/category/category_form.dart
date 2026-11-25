@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// view model
+// ViewModel
 import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category_viewmodel.dart';
 
 class CategoryForm extends ConsumerStatefulWidget {
@@ -20,15 +20,49 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
 
   String? selectedIcon;
 
+  // Category icon assets
+  static const List<String> categoryIcons = [
+    'assets/categories/01_flour_and_atta.png',
+    'assets/categories/02_rice_and_grains.png',
+    'assets/categories/03_pulses_and_lentils.png',
+    'assets/categories/04_cooking_oil.png',
+    'assets/categories/05_dairy_products.png',
+    'assets/categories/06_eggs.png',
+    'assets/categories/07_spices_and_masala.png',
+    'assets/categories/08_salt.png',
+    'assets/categories/09_sugar_and_sweeteners.png',
+    'assets/categories/10_noodles_and_pasta.png',
+    'assets/categories/11_snacks_and_chips.png',
+    'assets/categories/12_biscuits_and_cookies.png',
+    'assets/categories/13_bread_and_bakery.png',
+    'assets/categories/14_canned_and_jarred_foods.png',
+    'assets/categories/15_meat_and_poultry.png',
+    'assets/categories/16_fish_and_seafood.png',
+    'assets/categories/17_beverages.png',
+    'assets/categories/18_fruits_and_vegetables.png',
+    'assets/categories/19_soap_and_personal_care.png',
+    'assets/categories/20_household_cleaning.png',
+  ];
+
+  @override
+  void dispose() {
+    categoryNameTextEditingCtrl.dispose();
+    descriptionTextEditingCtrl.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return Scaffold(
       appBar: AppBar(
-        leading: Icon(Icons.arrow_back_outlined),
-        title: Text(
-          "Add Category",
-          textAlign: TextAlign.center,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: const Icon(Icons.arrow_back_outlined),
+        ),
+        title: const Text(
+          'Add Category',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
@@ -36,8 +70,10 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
 
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+
         child: Column(
           children: [
+            // Category Name
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -63,14 +99,16 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                     ],
                   ),
                 ),
+
                 SizedBox(height: 5.h),
+
                 TextField(
                   controller: categoryNameTextEditingCtrl,
                   decoration: InputDecoration(
-                    hint: Text("Flour"),
+                    hint: const Text('Flour'),
                     contentPadding: EdgeInsets.symmetric(
-                      vertical: 15.0.h,
-                      horizontal: 15.0.w,
+                      vertical: 15.h,
+                      horizontal: 15.w,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(6.r),
@@ -79,25 +117,30 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                 ),
               ],
             ),
+
             SizedBox(height: 15.h),
+
+            // Description
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Description(Optional)",
+                  'Description (Optional)',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 16.sp,
                   ),
                 ),
+
                 SizedBox(height: 3.h),
+
                 TextField(
                   controller: descriptionTextEditingCtrl,
                   decoration: InputDecoration(
-                    hint: Text("All Types of flour products"),
+                    hint: const Text('All types of flour products'),
                     contentPadding: EdgeInsets.symmetric(
-                      vertical: 15.0.h,
-                      horizontal: 15.0.w,
+                      vertical: 15.h,
+                      horizontal: 15.w,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(6.r),
@@ -106,13 +149,15 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                 ),
               ],
             ),
+
             SizedBox(height: 10.h),
 
+            // Choose Icon
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "choose icon",
+                  'Choose Icon',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 16.sp,
@@ -120,7 +165,10 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                 ),
               ],
             ),
+
             SizedBox(height: 16.h),
+
+            // Selectable Category Icon Grid
             GridView.count(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -128,33 +176,65 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
               crossAxisSpacing: 12.w,
               mainAxisSpacing: 12.h,
               childAspectRatio: 1.0,
-              children: [
-                Image.asset('assets/Category_icons_v1/wheat_icon_128x128.png'),
-                Image.asset('assets/Category_icons_v1/leaf_green.png'),
-                Image.asset('assets/Category_icons_v1/carrot_orange.png'),
-                Image.asset('assets/Category_icons_v1/cart_blue.png'),
-                Image.asset('assets/Category_icons_v1/chef_green.png'),
-                Image.asset('assets/Category_icons_v1/grain_orange.png'),
-                Image.asset('assets/Category_icons_v1/can_green.png'),
-                Image.asset('assets/Category_icons_v1/jar_purple.png'),
-                Image.asset('assets/Category_icons_v1/bottle_orange.png'),
-                Image.asset('assets/Category_icons_v1/fish_blue.png'),
-                Image.asset('assets/Category_icons_v1/meat_red.png'),
-                Image.asset('assets/Category_icons_v1/cupcake_pink.png'),
-                Image.asset('assets/Category_icons_v1/gift_purple.png'),
-                Image.asset('assets/Category_icons_v1/snack_orange.png'),
-                Image.asset('assets/Category_icons_v1/cup_green.png'),
-                Image.asset('assets/Category_icons_v1/apple_green.png'),
-                Image.asset('assets/Category_icons_v1/candy_pink.png'),
-                Image.asset('assets/Category_icons_v1/snowflake_blue.png'),
-                Image.asset('assets/Category_icons_v1/paw_brown.png'),
-                Image.asset('assets/Category_icons_v1/trash_red.png'),
-              ],
+
+              children: categoryIcons.map((iconPath) {
+                final isSelected = selectedIcon == iconPath;
+
+                return InkWell(
+                  borderRadius: BorderRadius.circular(10.r),
+
+                  onTap: () {
+                    setState(() {
+                      selectedIcon = iconPath;
+                    });
+                  },
+
+                  child: Container(
+                    padding: EdgeInsets.all(5.r),
+
+                    decoration: BoxDecoration(
+                      color: isSelected
+                          ? const Color(0xFFEAF1FF)
+                          : Colors.white,
+
+                      borderRadius: BorderRadius.circular(10.r),
+
+                      border: Border.all(
+                        color: isSelected
+                            ? const Color(0xFF2453F5)
+                            : const Color(0xFFD5DFF0),
+                        width: isSelected ? 2 : 1,
+                      ),
+                    ),
+
+                    child: Stack(
+                      children: [
+                        Center(
+                          child: Image.asset(iconPath, fit: BoxFit.contain),
+                        ),
+
+                        if (isSelected)
+                          Positioned(
+                            right: 0,
+                            top: 0,
+                            child: Icon(
+                              Icons.check_circle,
+                              color: const Color(0xFF2453F5),
+                              size: 17.r,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                );
+              }).toList(),
             ),
+
             SizedBox(height: 30.h),
+
+            // Cancel and Save Buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
               children: [
                 Expanded(
                   child: SizedBox(
@@ -163,25 +243,28 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                       onPressed: () {
                         Navigator.pop(context);
                       },
+
                       style: ElevatedButton.styleFrom(
-                        side: BorderSide(color: const Color(0xffcbd5e1)),
+                        side: const BorderSide(color: Color(0xffcbd5e1)),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8.r),
                         ),
                       ),
+
                       child: Text(
                         'Cancel',
                         style: TextStyle(
                           fontSize: 16.sp,
-                          fontWeight:
-                              FontWeight.w600, // Semi-bold typography look
+                          fontWeight: FontWeight.w600,
                           letterSpacing: 0.2,
                         ),
                       ),
                     ),
                   ),
                 ),
+
                 SizedBox(width: 12.w),
+
                 Expanded(
                   child: SizedBox(
                     height: 48.h,
@@ -189,9 +272,11 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                       onPressed: () async {
                         final String name = categoryNameTextEditingCtrl.text
                             .trim();
+
                         final String description = descriptionTextEditingCtrl
                             .text
                             .trim();
+
                         final String iconName =
                             selectedIcon ?? 'default_folder';
 
@@ -204,6 +289,7 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                           );
                           return;
                         }
+
                         await ref
                             .read(categoryViewModelNotifier.notifier)
                             .addCategory(
@@ -214,15 +300,12 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                               iconName: iconName,
                             );
 
-                        if (context.mounted) {
-                          categoryNameTextEditingCtrl.clear();
-                          descriptionTextEditingCtrl.clear();
-                          Navigator.of(context).pop();
-                        }
+                        if (!context.mounted) return;
+
+                        Navigator.of(context).pop();
                       },
 
                       style: ElevatedButton.styleFrom(
-                        side: BorderSide(color: const Color(0xffcbd5e1)),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8.r),
                         ),
@@ -230,12 +313,12 @@ class CategoryFormState extends ConsumerState<CategoryForm> {
                         foregroundColor: Colors.white,
                         elevation: 0,
                       ),
+
                       child: Text(
                         'Save Category',
                         style: TextStyle(
                           fontSize: 16.sp,
-                          fontWeight:
-                              FontWeight.w600, // Semi-bold typography look
+                          fontWeight: FontWeight.w600,
                           letterSpacing: 0.2,
                         ),
                       ),

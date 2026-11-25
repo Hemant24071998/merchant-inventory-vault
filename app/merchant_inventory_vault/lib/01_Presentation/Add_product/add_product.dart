@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dotted_border/dotted_border.dart';
 
 import 'package:merchant_inventory_vault/04-data/model/unit.dart';
+import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category_viewmodel.dart';
 
 const Color _navy = Color(0xFF101C50);
 const Color _blue = Color(0xFF2453F5);
@@ -52,14 +54,14 @@ InputDecoration _fieldDecoration({
   );
 }
 
-class AddProduct extends StatefulWidget {
+class AddProduct extends ConsumerStatefulWidget {
   const AddProduct({super.key});
 
   @override
-  State<AddProduct> createState() => _AddProductState();
+  ConsumerState<AddProduct> createState() => _AddProductState();
 }
 
-class _AddProductState extends State<AddProduct> {
+class _AddProductState extends ConsumerState<AddProduct> {
   // Text Editing Controllers
   final productNameTextCtrl = TextEditingController();
   final purchasePriceTextCtrl = TextEditingController();
@@ -69,17 +71,7 @@ class _AddProductState extends State<AddProduct> {
   final supplierTextCtrl = TextEditingController();
   final notesTextCtrl = TextEditingController();
 
-  // Temporary categories for UI preview only.
-  // These are not connected to Hive.
-  static const List<Map<String, String>> _previewCategories = [
-    {'id': 'preview_grocery', 'name': 'Grocery'},
-    {'id': 'preview_beverages', 'name': 'Beverages'},
-    {'id': 'preview_dairy', 'name': 'Dairy'},
-    {'id': 'preview_snacks', 'name': 'Snacks'},
-    {'id': 'preview_personal_care', 'name': 'Personal Care'},
-    {'id': 'preview_household', 'name': 'Household'},
-  ];
-
+  // Selected category UUID from Hive.
   String? selectedCategoryId;
 
   @override
@@ -128,6 +120,15 @@ class _AddProductState extends State<AddProduct> {
 
   @override
   Widget build(BuildContext context) {
+    // Read actual categories stored in Hive through Riverpod.
+    final categories = ref.watch(categoryViewModelNotifier);
+
+    // Prevent an invalid dropdown initial value.
+    final validSelectedCategoryId =
+        categories.any((category) => category.id == selectedCategoryId)
+        ? selectedCategoryId
+        : null;
+
     return Scaffold(
       backgroundColor: _background,
 
@@ -245,7 +246,7 @@ class _AddProductState extends State<AddProduct> {
             _fieldLabel('Category*'),
 
             DropdownButtonFormField<String>(
-              initialValue: selectedCategoryId,
+              initialValue: validSelectedCategoryId,
               isExpanded: true,
               menuMaxHeight: 280.h,
               borderRadius: BorderRadius.circular(12.r),
@@ -253,29 +254,54 @@ class _AddProductState extends State<AddProduct> {
               elevation: 4,
 
               decoration: _fieldDecoration(
-                hintText: 'Select Category',
+                hintText: categories.isEmpty
+                    ? 'No categories available'
+                    : 'Select Category',
                 prefixIcon: _fieldIcon(Icons.grid_view_rounded),
               ),
 
-              // Temporary category options.
-              items: _previewCategories.map((category) {
+              // Categories are loaded from Hive.
+              items: categories.map((category) {
                 return DropdownMenuItem<String>(
-                  value: category['id'],
-                  child: Text(
-                    category['name']!,
-                    style: TextStyle(
-                      fontSize: 13.sp,
-                      color: const Color(0xFF101C50),
-                    ),
+                  value: category.id,
+
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        category.iconName,
+                        width: 24.w,
+                        height: 24.h,
+                        fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Icon(
+                            Icons.category_outlined,
+                            size: 22.r,
+                            color: _muted,
+                          );
+                        },
+                      ),
+
+                      SizedBox(width: 10.w),
+
+                      Expanded(
+                        child: Text(
+                          category.name,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 13.sp, color: _navy),
+                        ),
+                      ),
+                    ],
                   ),
                 );
               }).toList(),
 
-              onChanged: (value) {
-                setState(() {
-                  selectedCategoryId = value;
-                });
-              },
+              onChanged: categories.isEmpty
+                  ? null
+                  : (value) {
+                      setState(() {
+                        selectedCategoryId = value;
+                      });
+                    },
             ),
 
             SizedBox(height: 12.h),
