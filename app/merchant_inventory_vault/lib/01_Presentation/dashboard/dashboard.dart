@@ -8,6 +8,7 @@ import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_v
 import 'package:merchant_inventory_vault/01_Presentation/product%20list/product_list.dart';
 import 'package:merchant_inventory_vault/01_Presentation/category/categories.dart';
 import 'package:merchant_inventory_vault/05_Logic/stock_status.dart';
+import 'package:merchant_inventory_vault/app_routes/app_routes.dart';
 
 class Dashbord extends ConsumerWidget {
   const Dashbord({super.key});
@@ -339,25 +340,19 @@ class Dashbord extends ConsumerWidget {
         onTap: (index) {
           switch (index) {
             case 0:
-              // Already on Dashboard
+              // Already on Dashboard.
               break;
 
             case 1:
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (_) => const ProductList()),
-              );
+              Navigator.pushReplacementNamed(context, AppRoutes.products);
               break;
 
             case 2:
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (_) => const Categories()),
-              );
+              Navigator.pushReplacementNamed(context, AppRoutes.categories);
               break;
 
             case 3:
-              // Navigate directly to More when MorePage is created.
+              Navigator.pushReplacementNamed(context, AppRoutes.more);
               break;
           }
         },

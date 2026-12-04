@@ -1,29 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:merchant_inventory_vault/04-data/model/product.dart';
 
 class CategoryCard extends StatelessWidget {
-  final String title;
-  final String productCount;
-  final String iconAsset;
-  final Color iconColor;
+  final Category category;
+  final int productCount;
+  final VoidCallback? onTap;
 
   const CategoryCard({
     super.key,
-    this.title = 'Flour',
-    this.productCount = '12 products',
-    this.iconAsset = 'assets/Category_icons_v1/grain_orange.png',
-    this.iconColor = const Color(0xFFFF9800),
+    required this.category,
+    required this.productCount,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    // Automatically generate a lighter version of the icon colour.
-    final Color iconBackgroundColor = Color.lerp(
-      Colors.white,
-      iconColor,
-      0.12,
-    )!;
-
     return Card(
       color: Colors.white,
       surfaceTintColor: Colors.white,
@@ -44,14 +36,20 @@ class CategoryCard extends StatelessWidget {
             height: 56.r,
             padding: EdgeInsets.all(8.r),
             decoration: BoxDecoration(
-              color: iconBackgroundColor,
+              color: const Color(0xFFF1F5F9),
               borderRadius: BorderRadius.circular(10.r),
             ),
-            child: Image.asset(iconAsset, fit: BoxFit.contain),
+            child: Image.asset(
+              category.iconName,
+              fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) {
+                return const Icon(Icons.category_outlined);
+              },
+            ),
           ),
 
           title: Text(
-            title,
+            category.name,
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 16.sp,
@@ -62,7 +60,7 @@ class CategoryCard extends StatelessWidget {
           subtitle: Padding(
             padding: EdgeInsets.only(top: 2.h),
             child: Text(
-              productCount,
+              '$productCount ${productCount == 1 ? 'product' : 'products'}',
               style: TextStyle(fontSize: 13.sp, color: Colors.grey.shade600),
             ),
           ),
@@ -73,7 +71,7 @@ class CategoryCard extends StatelessWidget {
             size: 24.r,
           ),
 
-          onTap: () {},
+          onTap: onTap,
         ),
       ),
     );

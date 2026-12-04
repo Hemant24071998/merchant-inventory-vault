@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:merchant_inventory_vault/app_routes/app_routes.dart';
 // packages for connecion
 import 'package:merchant_inventory_vault/01_Presentation/Add_product/add_product.dart';
 import 'package:merchant_inventory_vault/01_Presentation/footer/bottom_nav_bar.dart';
@@ -161,9 +161,25 @@ class ProductList extends ConsumerWidget {
           child: Icon(Icons.add, color: Colors.white),
         ),
         bottomNavigationBar: BottomNavBar(
-          currentIndex: 1, // Products tab
+          currentIndex: 1,
           onTap: (index) {
-            // Page navigation will be connected here.
+            switch (index) {
+              case 0:
+                Navigator.pushReplacementNamed(context, AppRoutes.dashboard);
+                break;
+
+              case 1:
+                // Already on Products.
+                break;
+
+              case 2:
+                Navigator.pushReplacementNamed(context, AppRoutes.categories);
+                break;
+
+              case 3:
+                Navigator.pushReplacementNamed(context, AppRoutes.more);
+                break;
+            }
           },
         ),
       ),

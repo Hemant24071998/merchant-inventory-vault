@@ -10,61 +10,72 @@ class CategoryViewModel extends Notifier<List<Category>> {
     return categoryrepo.getAllCategory();
   }
 
-  Future<void> addCategory({
+  // Add category and return the saved Category object.
+  Future<Category> addCategory({
     required String name,
     required String? description,
     required String iconName,
   }) async {
-    try {
-      // 1. Generate the unique 36-character String identifier
-      final categoryid = const Uuid().v4();
+    final normalizedName = name.trim();
 
-      // 2. Instantiate the structurally complete model object
-      final category = Category(
-        id: categoryid,
-        name: name,
-        description: description,
-        iconName: iconName,
-      );
-
-      await categoryrepo.addCategory(category);
-      state = [
-        ...state.where((existing) => existing.id != category.id),
-        category,
-      ];
-    } catch (e) {
-      ("Error creating category: $e");
+    if (normalizedName.isEmpty) {
+      throw ArgumentError('Category name cannot be empty.');
     }
+
+    // Prevent duplicate categories.
+    for (final existing in state) {
+      if (existing.name.trim().toLowerCase() == normalizedName.toLowerCase()) {
+        return existing;
+      }
+    }
+
+    final category = Category(
+      id: const Uuid().v4(),
+      name: normalizedName,
+      description: description,
+      iconName: iconName,
+    );
+
+    await categoryrepo.addCategory(category);
+
+    state = [...state, category];
+
+    return category;
   }
 
+  // Update category.
   Future<void> updateCategory(Category category) async {
-    try {
-      await categoryrepo.updateCategory(category);
-      state = state.map((oldcategory) {
-        if (oldcategory.id == category.id) {
-          return category;
-        }
-        return oldcategory;
-      }).toList();
-    } catch (e) {
-      ("Error updating category: $e");
-    }
+    await categoryrepo.updateCategory(category);
+
+    state = state.map((oldCategory) {
+      return oldCategory.id == category.id ? category : oldCategory;
+    }).toList();
   }
 
+  // Delete category.
   Future<void> deleteCategory(Category category) async {
-    try {
-      await categoryrepo.deleteCategory(category);
-      state = state.where((oldcategory) {
-        return category.id != oldcategory.id;
-      }).toList();
-    } catch (e) {
-      ("Error deleting category: $e");
+    await categoryrepo.deleteCategory(category);
+
+    state = state.where((oldCategory) {
+      return oldCategory.id != category.id;
+    }).toList();
+  }
+
+  // Get category by UUID.
+  Category? getCategoryById(String id) {
+    for (final category in state) {
+      if (category.id == id) {
+        return category;
+      }
     }
+    return null;
+  }
+
+  // Get all categories.
+  List<Category> getAllCategories() {
+    return state;
   }
 }
 
-// 5. Global access configuration declaration (Verify the provider name matches this reference)
 final categoryViewModelNotifier =
-    NotifierProvider<CategoryViewModel, List<Category>>(() {
-      return CategoryViewModel();
-    });
+    NotifierProvider<CategoryViewModel, List<Category>>(CategoryViewModel.new);

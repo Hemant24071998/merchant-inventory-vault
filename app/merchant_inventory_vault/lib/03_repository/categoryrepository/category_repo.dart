@@ -22,7 +22,7 @@ Future<void> updateCategory(Category category) async {
 
 // get category  by id
 
-Category? getCategoryById(int id) {
+Category? getCategoryById(String id) {
   final box = Hive.box<Category>('category');
   return box.get(id);
 }
