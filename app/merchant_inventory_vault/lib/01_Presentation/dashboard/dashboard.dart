@@ -9,6 +9,7 @@ import 'package:merchant_inventory_vault/01_Presentation/product%20list/product_
 import 'package:merchant_inventory_vault/01_Presentation/category/categories.dart';
 import 'package:merchant_inventory_vault/05_Logic/stock_status.dart';
 import 'package:merchant_inventory_vault/app_routes/app_routes.dart';
+import 'package:merchant_inventory_vault/01_Presentation/widgets/product_image.dart';
 
 class Dashbord extends ConsumerWidget {
   const Dashbord({super.key});
@@ -33,10 +34,11 @@ class Dashbord extends ConsumerWidget {
     );
 
     // 4. Low stock products
-    final lowStockCount = products
+    final lowStockProducts = products
         .where((product) => stockStatus(product.quantity) == StockStatus.low)
-        .length;
+        .toList();
 
+    final lowStockCount = lowStockProducts.length;
     // 5. Out of stock products
     final outOfStockCount = products
         .where((product) => stockStatus(product.quantity) == StockStatus.out)
@@ -300,6 +302,7 @@ class Dashbord extends ConsumerWidget {
             const SizedBox(height: 24),
 
             // Low stock alerts heading
+            // Low stock alerts heading
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -308,11 +311,98 @@ class Dashbord extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF10194A),
+                    color: const Color(0xFF10194A),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.pushReplacementNamed(context, AppRoutes.products);
+                  },
+                  child: Text(
+                    'View All',
+                    style: TextStyle(
+                      color: const Color(0xFF2453F5),
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
             ),
+
+            SizedBox(height: 12.h),
+
+            // Actual low-stock products
+            if (lowStockProducts.isEmpty)
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(20.r),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12.r),
+                  border: Border.all(color: Colors.grey.shade200),
+                ),
+                child: Text(
+                  'No low-stock products right now.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.grey.shade600,
+                    fontSize: 13.sp,
+                  ),
+                ),
+              )
+            else
+              Column(
+                children: lowStockProducts.take(3).map((product) {
+                  return Container(
+                    width: double.infinity,
+                    margin: EdgeInsets.only(bottom: 8.h),
+                    padding: EdgeInsets.all(10.r),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12.r),
+                      border: Border.all(color: Colors.grey.shade200),
+                    ),
+                    child: Row(
+                      children: [
+                        ProductImage(
+                          imagePath: product.imagePath,
+                          width: 52.w,
+                          height: 52.h,
+                          borderRadius: 8.r,
+                          fit: BoxFit.cover,
+                        ),
+
+                        SizedBox(width: 12.w),
+
+                        Expanded(
+                          child: Text(
+                            product.name,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: const Color(0xFF101C50),
+                              fontSize: 13.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+
+                        SizedBox(width: 8.w),
+
+                        Text(
+                          'Qty: ${product.quantity}',
+                          style: TextStyle(
+                            color: Colors.red.shade600,
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              ),
 
             SizedBox(height: 12.h),
 

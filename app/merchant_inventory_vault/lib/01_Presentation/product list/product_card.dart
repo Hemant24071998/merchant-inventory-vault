@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:merchant_inventory_vault/01_Presentation/edit_product/edit_product.dart';
-// this card is to be linking up with roduct catalogue and the catalogue.
 
-// import viewmodel
-import 'package:merchant_inventory_vault/04-data/model/product.dart';
+import 'package:merchant_inventory_vault/01_Presentation/edit_product/edit_product.dart';
 import 'package:merchant_inventory_vault/01_Presentation/widgets/product_image.dart';
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
+import 'package:merchant_inventory_vault/04-data/model/product.dart';
 
 class ProductCard extends ConsumerWidget {
   final Product product;
-  final Category category;
+  final Category? category;
 
   const ProductCard({super.key, required this.product, required this.category});
 
@@ -57,7 +55,6 @@ class ProductCard extends ConsumerWidget {
         padding: EdgeInsets.all(10.r),
         child: Row(
           children: [
-            // the clip goes around the image only
             ProductImage(
               imagePath: product.imagePath,
               width: 70.r,
@@ -67,7 +64,6 @@ class ProductCard extends ConsumerWidget {
             ),
             SizedBox(width: 12.w),
 
-            // middle: takes all the leftover space
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,19 +79,18 @@ class ProductCard extends ConsumerWidget {
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    category.name,
+                    category?.name ?? 'Uncategorized',
                     style: TextStyle(fontSize: 13.sp, color: Colors.grey[700]),
                   ),
                   SizedBox(height: 2.h),
                   Text(
-                    'Stock: ${product.quantity} ${product.unit.name}',
+                    'Stock: ${product.quantity} ${product.unit.displayName}',
                     style: TextStyle(fontSize: 13.sp, color: Colors.grey[700]),
                   ),
                 ],
               ),
             ),
 
-            // right: a Column with fixed height, dots on top, price at bottom
             SizedBox(
               height: 70.r,
               child: Column(
@@ -110,7 +105,6 @@ class ProductCard extends ConsumerWidget {
                       icon: const Icon(Icons.more_vert),
                       onSelected: (value) {
                         if (value == 'edit') {
-                          // edit page
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -118,8 +112,7 @@ class ProductCard extends ConsumerWidget {
                                   EditProduct(product: product),
                             ),
                           );
-                        } else {
-                          // confirm dialog, then delete
+                        } else if (value == 'delete') {
                           showDeleteDialog(context, ref);
                         }
                       },
@@ -130,7 +123,7 @@ class ProductCard extends ConsumerWidget {
                     ),
                   ),
                   Text(
-                    '₹ ${product.costPrice}',
+                    '₹${product.sellingPrice.toStringAsFixed(2)}',
                     style: TextStyle(
                       color: Colors.green,
                       fontWeight: FontWeight.bold,

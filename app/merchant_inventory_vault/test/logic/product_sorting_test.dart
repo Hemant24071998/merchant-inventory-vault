@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:merchant_inventory_vault/04-data/model/product.dart';
-import 'package:merchant_inventory_vault/04-data/model/unit.dart';
 import 'package:merchant_inventory_vault/05_Logic/product_sorting.dart';
 
 void main() {

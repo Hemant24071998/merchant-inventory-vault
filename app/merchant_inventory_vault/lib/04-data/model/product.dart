@@ -2,10 +2,9 @@ import 'package:hive_ce/hive.dart';
 
 // unit.dart import
 
-import 'unit.dart';
 part 'product.g.dart';
 
-// Here we design product model to make it hive compatible so that its based on product data
+// Here we design product model to maske it hive compatible so that its based on product data
 // now how to make it so that hive understand this we use type adapter.
 //
 @HiveType(typeId: 0)
@@ -68,4 +67,93 @@ class Category {
     this.description,
     required this.iconName,
   });
+}
+
+@HiveType(typeId: 2)
+enum Unit {
+  // Weight
+  @HiveField(0)
+  kg,
+
+  @HiveField(1)
+  pieces,
+
+  @HiveField(2)
+  litres,
+
+  @HiveField(3)
+  grams,
+
+  @HiveField(4)
+  milligrams,
+
+  // Volume
+  @HiveField(5)
+  millilitres,
+
+  // Commercial packaging
+  @HiveField(6)
+  pack,
+
+  @HiveField(7)
+  box,
+
+  @HiveField(8)
+  carton,
+
+  @HiveField(9)
+  bottle,
+
+  @HiveField(10)
+  bag,
+
+  @HiveField(11)
+  pair,
+
+  @HiveField(12)
+  set,
+
+  @HiveField(13)
+  roll,
+
+  @HiveField(14)
+  dozen,
+}
+
+// Unit display labels
+extension UnitDisplayName on Unit {
+  String get displayName {
+    switch (this) {
+      case Unit.kg:
+        return 'Kilogram (kg)';
+      case Unit.pieces:
+        return 'Pieces (pcs)';
+      case Unit.litres:
+        return 'Litre (L)';
+      case Unit.grams:
+        return 'Gram (g)';
+      case Unit.milligrams:
+        return 'Milligram (mg)';
+      case Unit.millilitres:
+        return 'Millilitre (mL)';
+      case Unit.pack:
+        return 'Pack';
+      case Unit.box:
+        return 'Box';
+      case Unit.carton:
+        return 'Carton';
+      case Unit.bottle:
+        return 'Bottle';
+      case Unit.bag:
+        return 'Bag';
+      case Unit.pair:
+        return 'Pair';
+      case Unit.set:
+        return 'Set';
+      case Unit.roll:
+        return 'Roll';
+      case Unit.dozen:
+        return 'Dozen';
+    }
+  }
 }

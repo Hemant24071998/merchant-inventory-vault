@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:merchant_inventory_vault/04-data/model/product.dart';
+
 const Color _navy = Color(0xFF101C50);
 const Color _blue = Color(0xFF2453F5);
 const Color _muted = Color(0xFF647493);
@@ -14,7 +16,8 @@ class ProductDetailsForm extends StatelessWidget {
     required this.purchasePriceController,
     required this.sellingPriceController,
     required this.quantityController,
-    required this.unitController,
+    required this.selectedUnit,
+    required this.onUnitChanged,
     required this.supplierController,
     required this.notesController,
   });
@@ -24,7 +27,8 @@ class ProductDetailsForm extends StatelessWidget {
   final TextEditingController purchasePriceController;
   final TextEditingController sellingPriceController;
   final TextEditingController quantityController;
-  final TextEditingController unitController;
+  final Unit? selectedUnit;
+  final ValueChanged<Unit?> onUnitChanged;
   final TextEditingController supplierController;
   final TextEditingController notesController;
 
@@ -103,12 +107,25 @@ class ProductDetailsForm extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _fieldLabel('Unit'),
-                  TextField(
-                    controller: unitController,
+                  DropdownButtonFormField<Unit>(
+                    initialValue: selectedUnit,
+                    isExpanded: true,
+                    menuMaxHeight: 300.h,
                     decoration: _fieldDecoration(
                       prefixIcon: _fieldIcon(Icons.scale_outlined),
-                      hintText: 'e.g. kg, L, pcs',
+                      hintText: 'Select unit',
                     ),
+                    items: Unit.values.map((unit) {
+                      return DropdownMenuItem<Unit>(
+                        value: unit,
+                        child: Text(
+                          unit.displayName,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(color: _navy, fontSize: 12.5.sp),
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: onUnitChanged,
                   ),
                 ],
               ),
@@ -177,7 +194,8 @@ InputDecoration _fieldDecoration({
     fillColor: Colors.white,
     isDense: true,
     contentPadding:
-        contentPadding ?? EdgeInsets.symmetric(horizontal: 12.w, vertical: 13.h),
+        contentPadding ??
+        EdgeInsets.symmetric(horizontal: 12.w, vertical: 13.h),
     hintStyle: TextStyle(
       color: _muted,
       fontSize: 12.5.sp,

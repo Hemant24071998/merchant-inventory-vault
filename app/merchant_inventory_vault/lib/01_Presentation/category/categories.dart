@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category_viewmodel.dart';
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 import 'package:merchant_inventory_vault/01_Presentation/footer/bottom_nav_bar.dart';
-
+import 'package:merchant_inventory_vault/app_routes/app_routes.dart';
 import 'category_card.dart';
 import 'category_products.dart';
 
@@ -143,7 +143,23 @@ class _CategoriesState extends ConsumerState<Categories> {
       bottomNavigationBar: BottomNavBar(
         currentIndex: 2,
         onTap: (index) {
-          // Navigation will be connected separately.
+          switch (index) {
+            case 0:
+              Navigator.pushReplacementNamed(context, AppRoutes.dashboard);
+              break;
+
+            case 1:
+              Navigator.pushReplacementNamed(context, AppRoutes.products);
+              break;
+
+            case 2:
+              // Already on Categories.
+              break;
+
+            case 3:
+              Navigator.pushReplacementNamed(context, AppRoutes.more);
+              break;
+          }
         },
       ),
     );

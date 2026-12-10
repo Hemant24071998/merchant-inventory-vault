@@ -6,7 +6,6 @@ import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 import 'package:merchant_inventory_vault/04-data/model/category_catalogue.dart';
 import 'package:merchant_inventory_vault/04-data/model/product.dart';
-import 'package:merchant_inventory_vault/04-data/model/unit.dart';
 
 import 'widgets/product_category_picker.dart';
 import 'widgets/product_details_form.dart';
@@ -24,17 +23,18 @@ class AddProduct extends ConsumerStatefulWidget {
 }
 
 class _AddProductState extends ConsumerState<AddProduct> {
-  // Form controllers stay here because this screen owns the form's values.
+  // Form controllers.
   final productNameTextCtrl = TextEditingController();
   final purchasePriceTextCtrl = TextEditingController();
   final sellingPriceTextCtrl = TextEditingController();
   final quantityTextCtrl = TextEditingController();
-  final unitTextCtrl = TextEditingController();
   final supplierTextCtrl = TextEditingController();
   final notesTextCtrl = TextEditingController();
 
   String? selectedCategoryId;
   String? selectedNewCategoryName;
+  Unit? selectedUnit;
+
   bool _isSaving = false;
 
   @override
@@ -43,26 +43,21 @@ class _AddProductState extends ConsumerState<AddProduct> {
     purchasePriceTextCtrl.dispose();
     sellingPriceTextCtrl.dispose();
     quantityTextCtrl.dispose();
-    unitTextCtrl.dispose();
     supplierTextCtrl.dispose();
     notesTextCtrl.dispose();
     super.dispose();
-  }
-
-  Unit? _getSelectedUnit(String value) {
-    final input = value.trim().toLowerCase();
-
-    for (final unit in Unit.values) {
-      if (unit.name.toLowerCase() == input) return unit;
-    }
-
-    return null;
   }
 
   void _onCategorySelected(CategoryPickerSelection selection) {
     setState(() {
       selectedCategoryId = selection.categoryId;
       selectedNewCategoryName = selection.newCategoryName;
+    });
+  }
+
+  void _onUnitChanged(Unit? value) {
+    setState(() {
+      selectedUnit = value;
     });
   }
 
@@ -73,10 +68,11 @@ class _AddProductState extends ConsumerState<AddProduct> {
     final costPrice = double.tryParse(purchasePriceTextCtrl.text.trim());
     final sellingPrice = double.tryParse(sellingPriceTextCtrl.text.trim());
     final quantity = int.tryParse(quantityTextCtrl.text.trim());
-    final selectedUnit = _getSelectedUnit(unitTextCtrl.text);
     final newCategoryName = selectedNewCategoryName?.trim();
+    final unit = selectedUnit;
 
-    final hasCategory = selectedCategoryId != null ||
+    final hasCategory =
+        selectedCategoryId != null ||
         (newCategoryName != null && newCategoryName.isNotEmpty);
 
     if (name.isEmpty ||
@@ -84,7 +80,7 @@ class _AddProductState extends ConsumerState<AddProduct> {
         costPrice == null ||
         sellingPrice == null ||
         quantity == null ||
-        selectedUnit == null ||
+        unit == null ||
         costPrice < 0 ||
         sellingPrice < 0 ||
         quantity < 0) {
@@ -106,6 +102,7 @@ class _AddProductState extends ConsumerState<AddProduct> {
         categoryId = selectedCategoryId!;
       } else {
         final categories = ref.read(categoryViewModelNotifier);
+
         Category? existingCategory;
 
         for (final category in categories) {
@@ -141,11 +138,13 @@ class _AddProductState extends ConsumerState<AddProduct> {
         }
       }
 
-      await ref.read(productViewModelNotifier.notifier).addProduct(
+      await ref
+          .read(productViewModelNotifier.notifier)
+          .addProduct(
             name: name,
             categoryId: categoryId,
             quantity: quantity,
-            unit: selectedUnit,
+            unit: unit,
             costPrice: costPrice,
             sellingPrice: sellingPrice,
             supplier: supplierTextCtrl.text.trim().isEmpty
@@ -165,6 +164,7 @@ class _AddProductState extends ConsumerState<AddProduct> {
           backgroundColor: Colors.green,
         ),
       );
+
       Navigator.pop(context, true);
     } catch (error) {
       if (!mounted) return;
@@ -176,13 +176,16 @@ class _AddProductState extends ConsumerState<AddProduct> {
         ),
       );
     } finally {
-      if (mounted) setState(() => _isSaving = false);
+      if (mounted) {
+        setState(() => _isSaving = false);
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final categories = ref.watch(categoryViewModelNotifier);
+
     Category? selectedCategory;
 
     for (final category in categories) {
@@ -234,7 +237,8 @@ class _AddProductState extends ConsumerState<AddProduct> {
               purchasePriceController: purchasePriceTextCtrl,
               sellingPriceController: sellingPriceTextCtrl,
               quantityController: quantityTextCtrl,
-              unitController: unitTextCtrl,
+              selectedUnit: selectedUnit,
+              onUnitChanged: _onUnitChanged,
               supplierController: supplierTextCtrl,
               notesController: notesTextCtrl,
             ),

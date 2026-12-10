@@ -9,7 +9,6 @@ import 'package:merchant_inventory_vault/01_Presentation/widgets/product_image.d
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category_viewmodel.dart';
 import 'package:merchant_inventory_vault/04-data/model/product.dart';
-import 'package:merchant_inventory_vault/04-data/model/unit.dart';
 
 class EditProduct extends ConsumerStatefulWidget {
   final Product product;
@@ -480,7 +479,7 @@ class EditProductState extends ConsumerState<EditProduct> {
                         items: Unit.values.map((unit) {
                           return DropdownMenuItem<Unit>(
                             value: unit,
-                            child: Text(unit.name),
+                            child: Text(unit.displayName),
                           );
                         }).toList(),
                         onChanged: (value) {

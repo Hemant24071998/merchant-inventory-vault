@@ -115,3 +115,92 @@ class CategoryAdapter extends TypeAdapter<Category> {
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class UnitAdapter extends TypeAdapter<Unit> {
+  @override
+  final typeId = 2;
+
+  @override
+  Unit read(BinaryReader reader) {
+    switch (reader.readByte()) {
+      case 0:
+        return Unit.kg;
+      case 1:
+        return Unit.pieces;
+      case 2:
+        return Unit.litres;
+      case 3:
+        return Unit.grams;
+      case 4:
+        return Unit.milligrams;
+      case 5:
+        return Unit.millilitres;
+      case 6:
+        return Unit.pack;
+      case 7:
+        return Unit.box;
+      case 8:
+        return Unit.carton;
+      case 9:
+        return Unit.bottle;
+      case 10:
+        return Unit.bag;
+      case 11:
+        return Unit.pair;
+      case 12:
+        return Unit.set;
+      case 13:
+        return Unit.roll;
+      case 14:
+        return Unit.dozen;
+      default:
+        return Unit.kg;
+    }
+  }
+
+  @override
+  void write(BinaryWriter writer, Unit obj) {
+    switch (obj) {
+      case Unit.kg:
+        writer.writeByte(0);
+      case Unit.pieces:
+        writer.writeByte(1);
+      case Unit.litres:
+        writer.writeByte(2);
+      case Unit.grams:
+        writer.writeByte(3);
+      case Unit.milligrams:
+        writer.writeByte(4);
+      case Unit.millilitres:
+        writer.writeByte(5);
+      case Unit.pack:
+        writer.writeByte(6);
+      case Unit.box:
+        writer.writeByte(7);
+      case Unit.carton:
+        writer.writeByte(8);
+      case Unit.bottle:
+        writer.writeByte(9);
+      case Unit.bag:
+        writer.writeByte(10);
+      case Unit.pair:
+        writer.writeByte(11);
+      case Unit.set:
+        writer.writeByte(12);
+      case Unit.roll:
+        writer.writeByte(13);
+      case Unit.dozen:
+        writer.writeByte(14);
+    }
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UnitAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}

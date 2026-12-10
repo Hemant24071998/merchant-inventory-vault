@@ -5,7 +5,6 @@ import 'package:merchant_inventory_vault/03_repository/productrepository/product
     as productrepo;
 
 import 'package:merchant_inventory_vault/04-data/model/product.dart';
-import 'package:merchant_inventory_vault/04-data/model/unit.dart';
 
 final productViewModelNotifier =
     NotifierProvider<ProductViewModel, List<Product>>(ProductViewModel.new);

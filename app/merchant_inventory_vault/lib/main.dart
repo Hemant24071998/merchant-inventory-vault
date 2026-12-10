@@ -56,6 +56,10 @@ Future<void> main() async {
     Hive.registerAdapter(CategoryAdapter());
   }
 
+  if (!Hive.isAdapterRegistered(2)) {
+    Hive.registerAdapter(UnitAdapter());
+  }
+
   // Open database boxes.
   await Hive.openBox<Product>('product');
   await Hive.openBox<Category>('category');

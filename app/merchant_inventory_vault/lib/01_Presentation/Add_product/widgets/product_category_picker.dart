@@ -9,19 +9,21 @@ const Color _muted = Color(0xFF647493);
 const Color _border = Color(0xFFD5DFF0);
 const Color _background = Color(0xFFFAFBFF);
 
+// Represents the category selected by the user.
 class CategoryPickerSelection {
   final String? categoryId;
   final String? newCategoryName;
 
   const CategoryPickerSelection.existing(String id)
-      : categoryId = id,
-        newCategoryName = null;
+    : categoryId = id,
+      newCategoryName = null;
 
   const CategoryPickerSelection.create(String name)
-      : categoryId = null,
-        newCategoryName = name;
+    : categoryId = null,
+      newCategoryName = name;
 }
 
+// Main category picker widget.
 class ProductCategoryPicker extends StatelessWidget {
   const ProductCategoryPicker({
     super.key,
@@ -36,183 +38,19 @@ class ProductCategoryPicker extends StatelessWidget {
   final String? newCategoryName;
   final ValueChanged<CategoryPickerSelection> onSelected;
 
+  // Open category selection bottom sheet.
   Future<void> _openPicker(BuildContext context) async {
-    final searchController = TextEditingController();
+    final selection = await showModalBottomSheet<CategoryPickerSelection>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) {
+        return _CategoryPickerSheet(categories: categories);
+      },
+    );
 
-    try {
-      final selection = await showModalBottomSheet<CategoryPickerSelection>(
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (sheetContext) {
-          return StatefulBuilder(
-            builder: (sheetContext, setModalState) {
-              final query = searchController.text.trim();
-              final normalizedQuery = query.toLowerCase();
-              final filteredCategories = categories.where((category) {
-                return category.name.toLowerCase().contains(normalizedQuery);
-              }).toList();
-              final alreadyExists = categories.any(
-                (category) =>
-                    category.name.trim().toLowerCase() == normalizedQuery,
-              );
-
-              return Padding(
-                padding: EdgeInsets.only(
-                  bottom: MediaQuery.of(sheetContext).viewInsets.bottom,
-                ),
-                child: Container(
-                  height: MediaQuery.of(sheetContext).size.height * 0.70,
-                  padding: EdgeInsets.all(16.w),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(20.r),
-                    ),
-                  ),
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              'Select Category',
-                              style: TextStyle(
-                                color: _navy,
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                          IconButton(
-                            onPressed: () => Navigator.pop(sheetContext),
-                            icon: const Icon(Icons.close),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 10.h),
-                      TextField(
-                        controller: searchController,
-                        autofocus: true,
-                        onChanged: (_) => setModalState(() {}),
-                        decoration: InputDecoration(
-                          hintText: 'Search or create category...',
-                          prefixIcon: const Icon(Icons.search),
-                          suffixIcon: searchController.text.isEmpty
-                              ? null
-                              : IconButton(
-                                  onPressed: () {
-                                    searchController.clear();
-                                    setModalState(() {});
-                                  },
-                                  icon: const Icon(Icons.close),
-                                ),
-                          filled: true,
-                          fillColor: _background,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10.r),
-                            borderSide: const BorderSide(color: _border),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10.r),
-                            borderSide: const BorderSide(color: _border),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10.r),
-                            borderSide: const BorderSide(color: _blue),
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 12.h),
-                      if (query.isNotEmpty && !alreadyExists)
-                        ListTile(
-                          leading: Icon(
-                            Icons.add_circle_outline,
-                            color: _blue,
-                            size: 26.r,
-                          ),
-                          title: Text(
-                            'Create "$query"',
-                            style: const TextStyle(
-                              color: _blue,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          subtitle: const Text(
-                            'New category — created when product is saved',
-                          ),
-                          onTap: () => Navigator.pop(
-                            sheetContext,
-                            CategoryPickerSelection.create(query),
-                          ),
-                        ),
-                      if (query.isNotEmpty && !alreadyExists)
-                        const Divider(),
-                      Expanded(
-                        child: filteredCategories.isEmpty
-                            ? Center(
-                                child: Text(
-                                  query.isEmpty
-                                      ? 'No categories available.'
-                                      : 'No matching categories.',
-                                  style: TextStyle(
-                                    color: _muted,
-                                    fontSize: 13.sp,
-                                  ),
-                                ),
-                              )
-                            : ListView.separated(
-                                itemCount: filteredCategories.length,
-                                separatorBuilder: (_, _) =>
-                                    const Divider(height: 1),
-                                itemBuilder: (context, index) {
-                                  final category = filteredCategories[index];
-
-                                  return ListTile(
-                                    contentPadding: EdgeInsets.symmetric(
-                                      horizontal: 4.w,
-                                    ),
-                                    leading: Image.asset(
-                                      category.iconName,
-                                      width: 30.w,
-                                      height: 30.h,
-                                      fit: BoxFit.contain,
-                                      errorBuilder: (_, _, _) => Icon(
-                                        Icons.category_outlined,
-                                        color: _muted,
-                                        size: 26.r,
-                                      ),
-                                    ),
-                                    title: Text(
-                                      category.name,
-                                      style: TextStyle(
-                                        color: _navy,
-                                        fontSize: 13.sp,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                    onTap: () => Navigator.pop(
-                                      sheetContext,
-                                      CategoryPickerSelection.existing(
-                                        category.id,
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          );
-        },
-      );
-
-      if (selection != null) onSelected(selection);
-    } finally {
-      searchController.dispose();
+    if (selection != null && context.mounted) {
+      onSelected(selection);
     }
   }
 
@@ -234,6 +72,7 @@ class ProductCategoryPicker extends StatelessWidget {
             ),
           ),
         ),
+
         InkWell(
           onTap: () => _openPicker(context),
           borderRadius: BorderRadius.circular(10.r),
@@ -251,8 +90,10 @@ class ProductCategoryPicker extends StatelessWidget {
                 size: 19.r,
                 color: _muted,
               ),
-              prefixIconConstraints:
-                  BoxConstraints(minWidth: 44.w, minHeight: 46.h),
+              prefixIconConstraints: BoxConstraints(
+                minWidth: 44.w,
+                minHeight: 46.h,
+              ),
               border: _inputBorder(),
               enabledBorder: _inputBorder(),
               focusedBorder: _inputBorder(color: _blue, width: 1.4),
@@ -276,6 +117,7 @@ class ProductCategoryPicker extends StatelessWidget {
                   Icon(Icons.add_circle_outline, color: _blue, size: 22.r),
                   SizedBox(width: 10.w),
                 ],
+
                 Expanded(
                   child: Text(
                     selectedCategory?.name ??
@@ -287,6 +129,7 @@ class ProductCategoryPicker extends StatelessWidget {
                     ),
                   ),
                 ),
+
                 Icon(Icons.keyboard_arrow_down_rounded, color: _muted),
               ],
             ),
@@ -297,10 +140,202 @@ class ProductCategoryPicker extends StatelessWidget {
   }
 }
 
-OutlineInputBorder _inputBorder({
-  Color color = _border,
-  double width = 1,
-}) {
+class _CategoryPickerSheet extends StatefulWidget {
+  const _CategoryPickerSheet({required this.categories});
+
+  final List<Category> categories;
+
+  @override
+  State<_CategoryPickerSheet> createState() => _CategoryPickerSheetState();
+}
+
+class _CategoryPickerSheetState extends State<_CategoryPickerSheet> {
+  late final TextEditingController searchController;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Controller belongs to this bottom sheet.
+    searchController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    // Dispose only when the bottom sheet is removed.
+    searchController.dispose();
+
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final query = searchController.text.trim();
+    final normalizedQuery = query.toLowerCase();
+
+    // Filter categories based on search input.
+    final filteredCategories = widget.categories.where((category) {
+      return category.name.toLowerCase().contains(normalizedQuery);
+    }).toList();
+
+    // Check whether the searched category already exists.
+    final alreadyExists = widget.categories.any(
+      (category) => category.name.trim().toLowerCase() == normalizedQuery,
+    );
+
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: Container(
+        height: MediaQuery.of(context).size.height * 0.70,
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+        ),
+        child: Column(
+          children: [
+            // Header
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Select Category',
+                    style: TextStyle(
+                      color: _navy,
+                      fontSize: 17.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+
+            SizedBox(height: 10.h),
+
+            TextField(
+              controller: searchController,
+              autofocus: true,
+              onChanged: (_) {
+                setState(() {});
+              },
+              decoration: InputDecoration(
+                hintText: 'Search or create category...',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: searchController.text.isEmpty
+                    ? null
+                    : IconButton(
+                        onPressed: () {
+                          searchController.clear();
+                          setState(() {});
+                        },
+                        icon: const Icon(Icons.close),
+                      ),
+                filled: true,
+                fillColor: _background,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10.r),
+                  borderSide: const BorderSide(color: _border),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10.r),
+                  borderSide: const BorderSide(color: _border),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10.r),
+                  borderSide: const BorderSide(color: _blue),
+                ),
+              ),
+            ),
+
+            SizedBox(height: 12.h),
+
+            // Create new category option.
+            if (query.isNotEmpty && !alreadyExists)
+              ListTile(
+                leading: Icon(
+                  Icons.add_circle_outline,
+                  color: _blue,
+                  size: 26.r,
+                ),
+                title: Text(
+                  'Create "$query"',
+                  style: const TextStyle(
+                    color: _blue,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                subtitle: const Text(
+                  'New category — created when product is saved',
+                ),
+                onTap: () {
+                  Navigator.pop(context, CategoryPickerSelection.create(query));
+                },
+              ),
+
+            if (query.isNotEmpty && !alreadyExists) const Divider(),
+
+            // Existing categories list.
+            Expanded(
+              child: filteredCategories.isEmpty
+                  ? Center(
+                      child: Text(
+                        query.isEmpty
+                            ? 'No categories available.'
+                            : 'No matching categories.',
+                        style: TextStyle(color: _muted, fontSize: 13.sp),
+                      ),
+                    )
+                  : ListView.separated(
+                      itemCount: filteredCategories.length,
+                      separatorBuilder: (_, _) => const Divider(height: 1),
+                      itemBuilder: (context, index) {
+                        final category = filteredCategories[index];
+
+                        return ListTile(
+                          contentPadding: EdgeInsets.symmetric(horizontal: 4.w),
+                          leading: Image.asset(
+                            category.iconName,
+                            width: 30.w,
+                            height: 30.h,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, _, _) => Icon(
+                              Icons.category_outlined,
+                              color: _muted,
+                              size: 26.r,
+                            ),
+                          ),
+                          title: Text(
+                            category.name,
+                            style: TextStyle(
+                              color: _navy,
+                              fontSize: 13.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          onTap: () {
+                            Navigator.pop(
+                              context,
+                              CategoryPickerSelection.existing(category.id),
+                            );
+                          },
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+OutlineInputBorder _inputBorder({Color color = _border, double width = 1}) {
   return OutlineInputBorder(
     borderRadius: BorderRadius.circular(10.r),
     borderSide: BorderSide(color: color, width: width),
