@@ -5,13 +5,21 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:merchant_inventory_vault/01_Presentation/edit_product/edit_product.dart';
 import 'package:merchant_inventory_vault/01_Presentation/widgets/product_image.dart';
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
+import 'package:merchant_inventory_vault/02_viewmodel/settings/app_preference_provider.dart';
 import 'package:merchant_inventory_vault/04-data/model/product.dart';
+import 'package:merchant_inventory_vault/05_Logic/currency_formatter.dart';
 
 class ProductCard extends ConsumerWidget {
   final Product product;
   final Category? category;
+  final VoidCallback? onTap;
 
-  const ProductCard({super.key, required this.product, required this.category});
+  const ProductCard({
+    super.key,
+    required this.product,
+    required this.category,
+    required this.onTap,
+  });
 
   Future<void> showDeleteDialog(BuildContext context, WidgetRef ref) async {
     final confirm = await showDialog<bool>(
@@ -49,6 +57,8 @@ class ProductCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final currency = ref.watch(appPreferencesProvider).currency;
+
     return Card(
       margin: EdgeInsets.only(bottom: 10.h),
       child: Padding(
@@ -57,6 +67,7 @@ class ProductCard extends ConsumerWidget {
           children: [
             ProductImage(
               imagePath: product.imagePath,
+              imageUrl: product.imageUrl,
               width: 70.r,
               height: 70.r,
               borderRadius: 8,
@@ -123,7 +134,7 @@ class ProductCard extends ConsumerWidget {
                     ),
                   ),
                   Text(
-                    '₹${product.sellingPrice.toStringAsFixed(2)}',
+                    CurrencyFormatter.format(product.sellingPrice, currency),
                     style: TextStyle(
                       color: Colors.green,
                       fontWeight: FontWeight.bold,

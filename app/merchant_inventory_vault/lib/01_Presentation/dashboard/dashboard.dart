@@ -5,11 +5,12 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'package:merchant_inventory_vault/01_Presentation/footer/bottom_nav_bar.dart';
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
-import 'package:merchant_inventory_vault/01_Presentation/product%20list/product_list.dart';
-import 'package:merchant_inventory_vault/01_Presentation/category/categories.dart';
+import 'package:merchant_inventory_vault/02_viewmodel/settings/app_preference_provider.dart';
 import 'package:merchant_inventory_vault/05_Logic/stock_status.dart';
 import 'package:merchant_inventory_vault/app_routes/app_routes.dart';
 import 'package:merchant_inventory_vault/01_Presentation/widgets/product_image.dart';
+import 'package:merchant_inventory_vault/01_Presentation/app_drawer/app_drawer.dart';
+import 'package:merchant_inventory_vault/05_Logic/currency_formatter.dart';
 
 class Dashbord extends ConsumerWidget {
   const Dashbord({super.key});
@@ -18,6 +19,7 @@ class Dashbord extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // TODO: implement build
     final products = ref.watch(productViewModelNotifier);
+    final currency = ref.watch(appPreferencesProvider).currency;
     // 1. Total inventory value (Cost Price × Quantity)
     final totalInventoryValue = products.fold<double>(
       0.0,
@@ -45,15 +47,9 @@ class Dashbord extends ConsumerWidget {
         .length;
 
     return Scaffold(
+      drawer: const AppDrawer(),
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {},
-          icon: Icon(
-            Icons.menu_rounded,
-            fontWeight: FontWeight.bold,
-            size: 24.r,
-          ),
-        ),
+        leading: const AppDrawerButton(),
         title: Text("Dashboard", style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
         actions: [IconButton(onPressed: () {}, icon: Icon(LucideIcons.bell))],
@@ -91,7 +87,7 @@ class Dashbord extends ConsumerWidget {
                       ),
                       SizedBox(height: 12.h),
                       Text(
-                        "₹ $totalInventoryValue",
+                        CurrencyFormatter.format(totalInventoryValue, currency),
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
@@ -367,10 +363,11 @@ class Dashbord extends ConsumerWidget {
                       children: [
                         ProductImage(
                           imagePath: product.imagePath,
+                          imageUrl: product.imageUrl,
                           width: 52.w,
                           height: 52.h,
                           borderRadius: 8.r,
-                          fit: BoxFit.cover,
+                          fit: BoxFit.contain,
                         ),
 
                         SizedBox(width: 12.w),
@@ -405,23 +402,6 @@ class Dashbord extends ConsumerWidget {
               ),
 
             SizedBox(height: 12.h),
-
-            // Demo alert placeholders
-            Column(
-              children: List.generate(
-                3,
-                (index) => Container(
-                  width: double.infinity,
-                  height: 76,
-                  margin: const EdgeInsets.only(bottom: 8),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.grey.shade200),
-                  ),
-                ),
-              ),
-            ),
           ],
         ),
       ),

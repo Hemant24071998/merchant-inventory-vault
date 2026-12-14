@@ -6,6 +6,7 @@ import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 import 'package:merchant_inventory_vault/01_Presentation/footer/bottom_nav_bar.dart';
 import 'package:merchant_inventory_vault/app_routes/app_routes.dart';
+import 'package:merchant_inventory_vault/01_Presentation/app_drawer/app_drawer.dart';
 import 'category_card.dart';
 import 'category_products.dart';
 
@@ -42,11 +43,9 @@ class _CategoriesState extends ConsumerState<Categories> {
 
     return Scaffold(
       // Existing AppBar preserved.
+      drawer: const AppDrawer(),
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {},
-          icon: const Icon(Icons.menu_rounded),
-        ),
+        leading: const AppDrawerButton(),
         title: const Text(
           'Categories',
           style: TextStyle(fontWeight: FontWeight.bold),

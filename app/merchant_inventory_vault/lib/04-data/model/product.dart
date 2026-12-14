@@ -33,6 +33,8 @@ class Product {
   final String? notes;
   @HiveField(11)
   final String? imagePath;
+  @HiveField(12)
+  final String? imageUrl;
 
   Product({
     required this.id,
@@ -47,6 +49,7 @@ class Product {
     this.imagePath, // optional
     required this.sellingPrice,
     required this.unit,
+    this.imageUrl,
   });
 }
 // for category

@@ -6,17 +6,20 @@ import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 import 'package:merchant_inventory_vault/04-data/model/category_catalogue.dart';
 import 'package:merchant_inventory_vault/04-data/model/product.dart';
-
+import 'package:merchant_inventory_vault/04-data/model/online_product.dart';
 import 'widgets/product_category_picker.dart';
 import 'widgets/product_details_form.dart';
 import 'widgets/product_form_actions.dart';
 import 'widgets/product_image_section.dart';
+import 'package:image_picker/image_picker.dart';
 
 const Color _navy = Color(0xFF101C50);
 const Color _background = Color(0xFFFAFBFF);
 
 class AddProduct extends ConsumerStatefulWidget {
-  const AddProduct({super.key});
+  final OnlineProduct? onlineProduct;
+
+  const AddProduct({super.key, this.onlineProduct});
 
   @override
   ConsumerState<AddProduct> createState() => _AddProductState();
@@ -34,8 +37,85 @@ class _AddProductState extends ConsumerState<AddProduct> {
   String? selectedCategoryId;
   String? selectedNewCategoryName;
   Unit? selectedUnit;
+  XFile? selectedImage;
 
   bool _isSaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    final onlineProduct = widget.onlineProduct;
+
+    if (onlineProduct == null) return;
+
+    productNameTextCtrl.text = onlineProduct.name;
+
+    supplierTextCtrl.text = onlineProduct.brand ?? '';
+
+    final details = <String>[];
+
+    if (onlineProduct.quantity != null) {
+      details.add('Package size: ${onlineProduct.quantity}');
+    }
+
+    if (onlineProduct.categories != null) {
+      details.add('Food Facts categories: ${onlineProduct.categories}');
+    }
+
+    notesTextCtrl.text = details.join('\n');
+  }
+
+  Future<void> _pickProductImage() async {
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      backgroundColor: Colors.white,
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Wrap(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.camera_alt_outlined),
+                title: const Text('Take Photo'),
+                onTap: () {
+                  Navigator.pop(sheetContext, ImageSource.camera);
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_library_outlined),
+                title: const Text('Choose from Gallery'),
+                onTap: () {
+                  Navigator.pop(sheetContext, ImageSource.gallery);
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+
+    if (source == null) return;
+
+    try {
+      final image = await ImagePicker().pickImage(
+        source: source,
+        imageQuality: 80,
+        maxWidth: 1600,
+      );
+
+      if (image != null && mounted) {
+        setState(() {
+          selectedImage = image;
+        });
+      }
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Unable to select image: $error')));
+    }
+  }
 
   @override
   void dispose() {
@@ -154,6 +234,7 @@ class _AddProductState extends ConsumerState<AddProduct> {
                 ? null
                 : notesTextCtrl.text.trim(),
             imagePath: null,
+            imageUrl: widget.onlineProduct?.imageUrl,
           );
 
       if (!mounted) return;
@@ -224,7 +305,11 @@ class _AddProductState extends ConsumerState<AddProduct> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const ProductImageSection(),
+            ProductImageSection(
+              imagePath: selectedImage?.path,
+              imageUrl: widget.onlineProduct?.imageUrl,
+              onTap: _pickProductImage,
+            ),
             SizedBox(height: 14.h),
             ProductDetailsForm(
               categoryField: ProductCategoryPicker(

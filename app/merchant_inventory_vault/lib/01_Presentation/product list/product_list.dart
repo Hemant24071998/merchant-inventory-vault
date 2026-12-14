@@ -8,13 +8,16 @@ import 'package:merchant_inventory_vault/01_Presentation/Add_product/add_product
 import 'package:merchant_inventory_vault/01_Presentation/footer/bottom_nav_bar.dart';
 import 'package:merchant_inventory_vault/01_Presentation/online_product_search/online_product_search.dart';
 import 'package:merchant_inventory_vault/01_Presentation/product_details/product_details.dart';
-import 'package:merchant_inventory_vault/01_Presentation/widgets/product_image.dart';
+import 'package:merchant_inventory_vault/01_Presentation/app_drawer/app_drawer.dart';
 
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category_viewmodel.dart';
 
 import 'package:merchant_inventory_vault/04-data/model/product.dart';
+import 'package:merchant_inventory_vault/04-data/model/online_product.dart';
+
 import 'package:merchant_inventory_vault/05_Logic/stock_status.dart';
+
 import 'product_card.dart';
 
 const Color _navy = Color(0xFF101C50);
@@ -48,6 +51,7 @@ class _ProductListState extends ConsumerState<ProductList> {
     super.dispose();
   }
 
+  // Add Product options.
   void _showAddProductOptions(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
@@ -72,7 +76,9 @@ class _ProductListState extends ConsumerState<ProductList> {
                     borderRadius: BorderRadius.circular(10.r),
                   ),
                 ),
+
                 SizedBox(height: 18.h),
+
                 Text(
                   'Add Product',
                   style: TextStyle(
@@ -81,40 +87,71 @@ class _ProductListState extends ConsumerState<ProductList> {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
+
                 SizedBox(height: 5.h),
+
                 Text(
                   'Choose how you want to add your product',
                   style: TextStyle(color: _muted, fontSize: 12.sp),
                 ),
+
                 SizedBox(height: 20.h),
+
+                // Manually add a product.
                 _AddProductOptionTile(
                   icon: Icons.edit_outlined,
                   title: 'Add Manually',
                   subtitle: 'Enter product details yourself',
-                  onTap: () {
+                  onTap: () async {
                     Navigator.pop(sheetContext);
-                    Navigator.push(
+
+                    if (!context.mounted) return;
+
+                    await Navigator.push<bool>(
                       context,
-                      MaterialPageRoute(builder: (_) => const AddProduct()),
-                    );
-                  },
-                ),
-                SizedBox(height: 12.h),
-                _AddProductOptionTile(
-                  icon: Icons.language_rounded,
-                  title: 'Search Online',
-                  subtitle: 'Find products from online catalogue',
-                  onTap: () {
-                    Navigator.pop(sheetContext);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const OnlineProductSearchPage(),
+                      MaterialPageRoute<bool>(
+                        builder: (_) => const AddProduct(),
                       ),
                     );
                   },
                 ),
+
+                SizedBox(height: 12.h),
+
+                // Search Open Food Facts.
+                _AddProductOptionTile(
+                  icon: Icons.language_rounded,
+                  title: 'Search Online',
+                  subtitle: 'Find products from online catalogue',
+                  onTap: () async {
+                    Navigator.pop(sheetContext);
+
+                    if (!context.mounted) return;
+
+                    final OnlineProduct? selectedProduct =
+                        await Navigator.push<OnlineProduct>(
+                          context,
+                          MaterialPageRoute<OnlineProduct>(
+                            builder: (_) => const OnlineProductSearchPage(),
+                          ),
+                        );
+
+                    if (!context.mounted || selectedProduct == null) {
+                      return;
+                    }
+
+                    await Navigator.push<bool>(
+                      context,
+                      MaterialPageRoute<bool>(
+                        builder: (_) =>
+                            AddProduct(onlineProduct: selectedProduct),
+                      ),
+                    );
+                  },
+                ),
+
                 SizedBox(height: 10.h),
+
                 TextButton(
                   onPressed: () => Navigator.pop(sheetContext),
                   child: const Text('Cancel'),
@@ -127,6 +164,7 @@ class _ProductListState extends ConsumerState<ProductList> {
     );
   }
 
+  // Sorting bottom sheet.
   void _showSortOptions() {
     showModalBottomSheet<void>(
       context: context,
@@ -150,23 +188,29 @@ class _ProductListState extends ConsumerState<ProductList> {
                   fontWeight: FontWeight.w700,
                 ),
               ),
+
               SizedBox(height: 12.h),
+
               _sortTile(
                 sheetContext,
                 'Recently Added',
                 _ProductSortOption.newest,
               ),
+
               _sortTile(sheetContext, 'Name: A to Z', _ProductSortOption.name),
+
               _sortTile(
                 sheetContext,
                 'Price: Low to High',
                 _ProductSortOption.priceLowToHigh,
               ),
+
               _sortTile(
                 sheetContext,
                 'Price: High to Low',
                 _ProductSortOption.priceHighToLow,
               ),
+
               _sortTile(
                 sheetContext,
                 'Quantity: Low to High',
@@ -194,11 +238,13 @@ class _ProductListState extends ConsumerState<ProductList> {
         setState(() {
           _sortOption = option;
         });
+
         Navigator.pop(sheetContext);
       },
     );
   }
 
+  // Sort products.
   List<Product> _sortProducts(Iterable<Product> products) {
     final sorted = List<Product>.of(products);
 
@@ -229,6 +275,7 @@ class _ProductListState extends ConsumerState<ProductList> {
     return sorted;
   }
 
+  // Build a product list for each tab.
   Widget _buildProductList({
     required BuildContext context,
     required List<Product> products,
@@ -247,7 +294,9 @@ class _ProductListState extends ConsumerState<ProductList> {
                 size: 48.r,
                 color: const Color(0xFFB5C0D0),
               ),
+
               SizedBox(height: 12.h),
+
               Text(
                 emptyMessage,
                 textAlign: TextAlign.center,
@@ -263,11 +312,13 @@ class _ProductListState extends ConsumerState<ProductList> {
       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 100.h),
       itemCount: products.length,
       separatorBuilder: (_, _) => SizedBox(height: 10.h),
+
       itemBuilder: (context, index) {
         final product = products[index];
         final category = categoryMap[product.categoryId];
 
-        return _ProductCard(
+        // Use the reusable ProductCard.
+        return ProductCard(
           product: product,
           category: category,
           onTap: category == null
@@ -275,7 +326,7 @@ class _ProductListState extends ConsumerState<ProductList> {
               : () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
+                    MaterialPageRoute<void>(
                       builder: (_) =>
                           ProductDetails(product: product, category: category),
                     ),
@@ -288,15 +339,16 @@ class _ProductListState extends ConsumerState<ProductList> {
 
   @override
   Widget build(BuildContext context) {
-    // Read the same product and category providers used by the other screens.
+    // Watch products and categories from Riverpod.
     final products = ref.watch(productViewModelNotifier);
     final categories = ref.watch(categoryViewModelNotifier);
 
+    // Category lookup.
     final categoryMap = {
       for (final category in categories) category.id: category,
     };
 
-    // Apply search to product name, category and supplier.
+    // Search products.
     final query = _searchController.text.trim().toLowerCase();
 
     final searchedProducts = products.where((product) {
@@ -308,14 +360,17 @@ class _ProductListState extends ConsumerState<ProductList> {
           (product.supplier ?? '').toLowerCase().contains(query);
     }).toList();
 
+    // All products.
     final allProducts = _sortProducts(searchedProducts);
 
+    // Low stock products.
     final lowStockProducts = _sortProducts(
       searchedProducts.where(
         (product) => stockStatus(product.quantity) == StockStatus.low,
       ),
     );
 
+    // Out of stock products.
     final outOfStockProducts = _sortProducts(
       searchedProducts.where(
         (product) => stockStatus(product.quantity) == StockStatus.out,
@@ -325,20 +380,22 @@ class _ProductListState extends ConsumerState<ProductList> {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
+        drawer: const AppDrawer(),
         backgroundColor: _background,
+
         appBar: AppBar(
           backgroundColor: _background,
           foregroundColor: _navy,
           elevation: 0,
           scrolledUnderElevation: 0,
-          leading: IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.menu_rounded),
-          ),
+
+          leading: const AppDrawerButton(),
+
           title: Text(
             'Product',
             style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w500),
           ),
+
           actions: [
             IconButton(
               onPressed: _showSortOptions,
@@ -346,8 +403,10 @@ class _ProductListState extends ConsumerState<ProductList> {
             ),
           ],
         ),
+
         body: Column(
           children: [
+            // Search field.
             Padding(
               padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
               child: TextField(
@@ -355,6 +414,7 @@ class _ProductListState extends ConsumerState<ProductList> {
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search_rounded, color: _muted),
+
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(
                           onPressed: () {
@@ -364,21 +424,26 @@ class _ProductListState extends ConsumerState<ProductList> {
                           icon: const Icon(Icons.close),
                         )
                       : null,
+
                   hintText: 'Search Product',
                   filled: true,
                   fillColor: Colors.white,
+
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 14.w,
                     vertical: 14.h,
                   ),
+
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8.r),
                     borderSide: const BorderSide(color: Color(0xFFD5DFF0)),
                   ),
+
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8.r),
                     borderSide: const BorderSide(color: Color(0xFFD5DFF0)),
                   ),
+
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8.r),
                     borderSide: const BorderSide(color: _blue),
@@ -386,6 +451,8 @@ class _ProductListState extends ConsumerState<ProductList> {
                 ),
               ),
             ),
+
+            // Product tabs.
             TabBar(
               indicatorColor: _blue,
               indicatorWeight: 2.5,
@@ -395,12 +462,15 @@ class _ProductListState extends ConsumerState<ProductList> {
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,
               ),
+
               tabs: [
                 Tab(text: 'All (${searchedProducts.length})'),
                 Tab(text: 'Low Stock (${lowStockProducts.length})'),
                 Tab(text: 'Out of stock (${outOfStockProducts.length})'),
               ],
             ),
+
+            // Tab contents.
             Expanded(
               child: TabBarView(
                 children: [
@@ -412,12 +482,14 @@ class _ProductListState extends ConsumerState<ProductList> {
                         ? 'No matching products found.'
                         : 'No products added yet. Tap + to add your first product.',
                   ),
+
                   _buildProductList(
                     context: context,
                     products: lowStockProducts,
                     categoryMap: categoryMap,
                     emptyMessage: 'No low-stock products.',
                   ),
+
                   _buildProductList(
                     context: context,
                     products: outOfStockProducts,
@@ -429,12 +501,16 @@ class _ProductListState extends ConsumerState<ProductList> {
             ),
           ],
         ),
+
+        // Add Product button.
         floatingActionButton: FloatingActionButton(
           backgroundColor: Colors.blue[900],
           shape: const CircleBorder(),
           onPressed: () => _showAddProductOptions(context),
           child: const Icon(Icons.add, color: Colors.white),
         ),
+
+        // Bottom navigation.
         bottomNavigationBar: BottomNavBar(
           currentIndex: 1,
           onTap: (index) {
@@ -444,6 +520,7 @@ class _ProductListState extends ConsumerState<ProductList> {
                 break;
 
               case 1:
+                // Already on Products.
                 break;
 
               case 2:
@@ -461,87 +538,7 @@ class _ProductListState extends ConsumerState<ProductList> {
   }
 }
 
-class _ProductCard extends StatelessWidget {
-  final Product product;
-  final Category? category;
-  final VoidCallback? onTap;
-
-  const _ProductCard({
-    required this.product,
-    required this.category,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(13.r),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(13.r),
-        child: Container(
-          padding: EdgeInsets.all(11.r),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(13.r),
-            border: Border.all(color: const Color(0xFFE6EAF0)),
-          ),
-          child: Row(
-            children: [
-              ProductImage(
-                imagePath: product.imagePath,
-                width: 68.w,
-                height: 68.h,
-                borderRadius: 9.r,
-                fit: BoxFit.cover,
-              ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      product.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: _navy,
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(height: 5.h),
-                    Text(
-                      'Category: ${category?.name ?? 'Uncategorized'}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: _muted, fontSize: 11.5.sp),
-                    ),
-                    SizedBox(height: 5.h),
-                    Text(
-                      'Stock: ${product.quantity} ${product.unit.displayName}',
-                      style: TextStyle(color: _muted, fontSize: 11.5.sp),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(width: 8.w),
-              Text(
-                '₹${product.sellingPrice.toStringAsFixed(2)}',
-                style: TextStyle(
-                  color: Colors.green.shade700,
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
+// Add Product bottom-sheet option tile.
 class _AddProductOptionTile extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -572,7 +569,9 @@ class _AddProductOptionTile extends StatelessWidget {
           child: Row(
             children: [
               Icon(icon, color: _blue, size: 25.r),
+
               SizedBox(width: 14.w),
+
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -585,7 +584,9 @@ class _AddProductOptionTile extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
+
                     SizedBox(height: 4.h),
+
                     Text(
                       subtitle,
                       style: TextStyle(color: _muted, fontSize: 11.sp),
@@ -593,6 +594,7 @@ class _AddProductOptionTile extends StatelessWidget {
                   ],
                 ),
               ),
+
               Icon(Icons.chevron_right_rounded, color: _muted, size: 22.r),
             ],
           ),

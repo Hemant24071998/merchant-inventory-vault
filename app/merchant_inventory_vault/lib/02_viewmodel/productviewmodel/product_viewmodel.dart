@@ -26,6 +26,7 @@ class ProductViewModel extends Notifier<List<Product>> {
     String? supplier,
     String? notes,
     String? imagePath,
+    String? imageUrl,
   }) async {
     final now = DateTime.now();
 
@@ -39,6 +40,7 @@ class ProductViewModel extends Notifier<List<Product>> {
       sellingPrice: sellingPrice,
       supplier: supplier,
       notes: notes,
+      imageUrl: imageUrl,
       imagePath: imagePath,
       addedOn: now,
       lastUpdated: now,

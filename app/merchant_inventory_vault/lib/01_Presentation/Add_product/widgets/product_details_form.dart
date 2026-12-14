@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:merchant_inventory_vault/02_viewmodel/settings/app_preference_provider.dart';
 import 'package:merchant_inventory_vault/04-data/model/product.dart';
+import 'package:merchant_inventory_vault/05_Logic/currency_formatter.dart';
 
 const Color _navy = Color(0xFF101C50);
 const Color _blue = Color(0xFF2453F5);
 const Color _muted = Color(0xFF647493);
 const Color _border = Color(0xFFD5DFF0);
 
-class ProductDetailsForm extends StatelessWidget {
+class ProductDetailsForm extends ConsumerWidget {
   const ProductDetailsForm({
     super.key,
     required this.categoryField,
@@ -33,7 +36,10 @@ class ProductDetailsForm extends StatelessWidget {
   final TextEditingController notesController;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currency = ref.watch(appPreferencesProvider).currency;
+    final currencySymbol = CurrencyFormatter.symbol(currency);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -45,9 +51,13 @@ class ProductDetailsForm extends StatelessWidget {
             prefixIcon: _fieldIcon(Icons.inventory_2_outlined),
           ),
         ),
+
         SizedBox(height: 12.h),
+
         categoryField,
+
         SizedBox(height: 12.h),
+
         Row(
           children: [
             Expanded(
@@ -57,15 +67,20 @@ class ProductDetailsForm extends StatelessWidget {
                   _fieldLabel('Purchase Price'),
                   TextField(
                     controller: purchasePriceController,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: _fieldDecoration(
-                      prefixText: '₹ ',
+                      prefixText: '$currencySymbol ',
                       hintText: 'e.g. 32.00',
                     ),
                   ),
                 ],
               ),
             ),
+
             SizedBox(width: 12.w),
+
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,8 +88,11 @@ class ProductDetailsForm extends StatelessWidget {
                   _fieldLabel('Selling Price'),
                   TextField(
                     controller: sellingPriceController,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: _fieldDecoration(
-                      prefixText: '₹ ',
+                      prefixText: '$currencySymbol ',
                       hintText: 'e.g. 40.00',
                     ),
                   ),
@@ -83,7 +101,9 @@ class ProductDetailsForm extends StatelessWidget {
             ),
           ],
         ),
+
         SizedBox(height: 12.h),
+
         Row(
           children: [
             Expanded(
@@ -93,6 +113,7 @@ class ProductDetailsForm extends StatelessWidget {
                   _fieldLabel('Quantity'),
                   TextField(
                     controller: quantityController,
+                    keyboardType: TextInputType.number,
                     decoration: _fieldDecoration(
                       prefixIcon: _fieldIcon(Icons.layers_outlined),
                       hintText: 'e.g. 25',
@@ -101,7 +122,9 @@ class ProductDetailsForm extends StatelessWidget {
                 ],
               ),
             ),
+
             SizedBox(width: 12.w),
+
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,8 +155,10 @@ class ProductDetailsForm extends StatelessWidget {
             ),
           ],
         ),
+
         SizedBox(height: 12.h),
-        _fieldLabel('Supplier*'),
+
+        _fieldLabel('Brand / Supplier'),
         TextField(
           controller: supplierController,
           decoration: _fieldDecoration(
@@ -141,7 +166,9 @@ class ProductDetailsForm extends StatelessWidget {
             hintText: 'e.g. ITC Limited (optional)',
           ),
         ),
+
         SizedBox(height: 12.h),
+
         _fieldLabel('Notes*'),
         TextField(
           controller: notesController,

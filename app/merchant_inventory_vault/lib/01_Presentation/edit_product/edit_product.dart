@@ -9,6 +9,8 @@ import 'package:merchant_inventory_vault/01_Presentation/widgets/product_image.d
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 import 'package:merchant_inventory_vault/02_viewmodel/categoryviewmodel/category_viewmodel.dart';
 import 'package:merchant_inventory_vault/04-data/model/product.dart';
+import 'package:merchant_inventory_vault/02_viewmodel/settings/app_preference_provider.dart';
+import 'package:merchant_inventory_vault/05_Logic/currency_formatter.dart';
 
 class EditProduct extends ConsumerStatefulWidget {
   final Product product;
@@ -69,10 +71,16 @@ class EditProductState extends ConsumerState<EditProduct> {
     super.dispose();
   }
 
-  InputDecoration _inputDecoration() {
+  InputDecoration _inputDecoration({String? prefixText}) {
     return InputDecoration(
       filled: true,
       fillColor: Colors.white,
+      prefixText: prefixText,
+      prefixStyle: TextStyle(
+        color: navy,
+        fontSize: 14.sp,
+        fontWeight: FontWeight.w500,
+      ),
       contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 14.h),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8.r),
@@ -168,18 +176,21 @@ class EditProductState extends ConsumerState<EditProduct> {
                     errorBuilder: (context, error, stackTrace) {
                       return ProductImage(
                         imagePath: widget.product.imagePath,
+                        imageUrl: widget.product.imageUrl,
                         width: 70.r,
                         height: 70.r,
                         borderRadius: 8,
+                        fit: BoxFit.cover,
                       );
                     },
                   )
                 : ProductImage(
                     imagePath: widget.product.imagePath,
+                    imageUrl: widget.product.imageUrl,
                     width: 70.r,
                     height: 70.r,
                     borderRadius: 8,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.contain,
                   ),
           ),
           Positioned(
@@ -242,6 +253,7 @@ class EditProductState extends ConsumerState<EditProduct> {
       id: widget.product.id,
       name: name,
       categoryId: categoryId,
+
       quantity: quantity,
       unit: unit,
       costPrice: costPrice,
@@ -253,6 +265,7 @@ class EditProductState extends ConsumerState<EditProduct> {
           ? null
           : notesTextEditingCtrl.text.trim(),
       imagePath: selectedImage?.path ?? widget.product.imagePath,
+      imageUrl: widget.product.imageUrl,
       addedOn: widget.product.addedOn,
       lastUpdated: DateTime.now(),
     );
@@ -297,7 +310,8 @@ class EditProductState extends ConsumerState<EditProduct> {
   @override
   Widget build(BuildContext context) {
     final categories = ref.watch(categoryViewModelNotifier);
-
+    final currency = ref.watch(appPreferencesProvider).currency;
+    final currencySymbol = CurrencyFormatter.symbol(currency);
     final categoryExists = categories.any(
       (category) => category.id == selectedCategoryId,
     );
@@ -368,7 +382,7 @@ class EditProductState extends ConsumerState<EditProduct> {
 
                 TextField(
                   controller: productNameTextEditingCtrl,
-                  decoration: _inputDecoration(),
+                  decoration: _inputDecoration(prefixText: '$currencySymbol '),
                 ),
               ],
             ),
