@@ -13,7 +13,7 @@ A Flutter inventory management app for managing products, categories and stock i
 
 ## Preview
 
-![Merchant Inventory Vault](merchant_inventory_vault_showcase.jpg)
+![Merchant Inventory Vault](merchant_inventory_vault_showcase.png)
 
 ## Features
 
