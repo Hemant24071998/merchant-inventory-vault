@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:merchant_inventory_vault/01_Presentation/edit_product/edit_product.dart';
+import 'package:merchant_inventory_vault/01_Presentation/product_details/product_details.dart';
 import 'package:merchant_inventory_vault/01_Presentation/widgets/product_image.dart';
 import 'package:merchant_inventory_vault/02_viewmodel/productviewmodel/product_viewmodel.dart';
 import 'package:merchant_inventory_vault/02_viewmodel/settings/app_preference_provider.dart';
@@ -20,6 +21,20 @@ class ProductCard extends ConsumerWidget {
     required this.category,
     required this.onTap,
   });
+
+  void _openProductDetails(BuildContext context) {
+    if (onTap != null) {
+      onTap!();
+      return;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ProductDetails(product: product, category: category),
+      ),
+    );
+  }
 
   Future<void> showDeleteDialog(BuildContext context, WidgetRef ref) async {
     final confirm = await showDialog<bool>(
@@ -61,90 +76,105 @@ class ProductCard extends ConsumerWidget {
 
     return Card(
       margin: EdgeInsets.only(bottom: 10.h),
-      child: Padding(
-        padding: EdgeInsets.all(10.r),
-        child: Row(
-          children: [
-            ProductImage(
-              imagePath: product.imagePath,
-              imageUrl: product.imageUrl,
-              width: 70.r,
-              height: 70.r,
-              borderRadius: 8,
-              fit: BoxFit.cover,
-            ),
-            SizedBox(width: 12.w),
-
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    product.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16.sp,
-                    ),
-                  ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    category?.name ?? 'Uncategorized',
-                    style: TextStyle(fontSize: 13.sp, color: Colors.grey[700]),
-                  ),
-                  SizedBox(height: 2.h),
-                  Text(
-                    'Stock: ${product.quantity} ${product.unit.displayName}',
-                    style: TextStyle(fontSize: 13.sp, color: Colors.grey[700]),
-                  ),
-                ],
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _openProductDetails(context),
+        child: Padding(
+          padding: EdgeInsets.all(10.r),
+          child: Row(
+            children: [
+              ProductImage(
+                imagePath: product.imagePath,
+                imageUrl: product.imageUrl,
+                width: 70.r,
+                height: 70.r,
+                borderRadius: 8,
+                fit: BoxFit.cover,
               ),
-            ),
 
-            SizedBox(
-              height: 70.r,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  SizedBox(
-                    height: 24.r,
-                    width: 24.r,
-                    child: PopupMenuButton<String>(
-                      padding: EdgeInsets.zero,
-                      icon: const Icon(Icons.more_vert),
-                      onSelected: (value) {
-                        if (value == 'edit') {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  EditProduct(product: product),
-                            ),
-                          );
-                        } else if (value == 'delete') {
-                          showDeleteDialog(context, ref);
-                        }
-                      },
-                      itemBuilder: (context) => const [
-                        PopupMenuItem(value: 'edit', child: Text('Edit')),
-                        PopupMenuItem(value: 'delete', child: Text('Delete')),
-                      ],
+              SizedBox(width: 12.w),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      product.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16.sp,
+                      ),
                     ),
-                  ),
-                  Text(
-                    CurrencyFormatter.format(product.sellingPrice, currency),
-                    style: TextStyle(
-                      color: Colors.green,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15.sp,
+
+                    SizedBox(height: 4.h),
+
+                    Text(
+                      category?.name ?? 'Uncategorized',
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        color: Colors.grey[700],
+                      ),
                     ),
-                  ),
-                ],
+
+                    SizedBox(height: 2.h),
+
+                    Text(
+                      'Stock: ${product.quantity} ${product.unit.displayName}',
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        color: Colors.grey[700],
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+
+              SizedBox(
+                height: 70.r,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    SizedBox(
+                      height: 24.r,
+                      width: 24.r,
+                      child: PopupMenuButton<String>(
+                        padding: EdgeInsets.zero,
+                        icon: const Icon(Icons.more_vert),
+                        onSelected: (value) {
+                          if (value == 'edit') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => EditProduct(product: product),
+                              ),
+                            );
+                          } else if (value == 'delete') {
+                            showDeleteDialog(context, ref);
+                          }
+                        },
+                        itemBuilder: (context) => const [
+                          PopupMenuItem(value: 'edit', child: Text('Edit')),
+                          PopupMenuItem(value: 'delete', child: Text('Delete')),
+                        ],
+                      ),
+                    ),
+
+                    Text(
+                      CurrencyFormatter.format(product.sellingPrice, currency),
+                      style: TextStyle(
+                        color: Colors.green,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15.sp,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

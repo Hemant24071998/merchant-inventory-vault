@@ -50,16 +50,6 @@ class _CategoriesState extends ConsumerState<Categories> {
           'Categories',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: Icon(
-              Icons.filter_list_rounded,
-              color: Colors.black,
-              size: 24.r,
-            ),
-          ),
-        ],
       ),
 
       body: Padding(

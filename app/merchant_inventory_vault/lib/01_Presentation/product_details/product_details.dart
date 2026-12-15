@@ -16,7 +16,7 @@ const Color _background = Color(0xFFFAFBFF);
 
 class ProductDetails extends ConsumerWidget {
   final Product product;
-  final Category category;
+  final Category? category;
 
   const ProductDetails({
     super.key,
@@ -132,7 +132,7 @@ class ProductDetails extends ConsumerWidget {
                       SizedBox(height: 6.h),
 
                       Text(
-                        'Category: ${category.name}',
+                        'Category: ${category?.name ?? 'Uncategorized'}',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
