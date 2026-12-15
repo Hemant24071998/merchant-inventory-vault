@@ -1,3 +1,5 @@
 app/merchant_inventory_vault/lib/05_Logic/stock_status.dart
 app/merchant_inventory_vault/test/logic/stock_status_test.dart
 app/merchant_inventory_vault/lib/main.dart
+
+build/
