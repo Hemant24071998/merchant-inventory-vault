@@ -13,66 +13,32 @@ A Flutter inventory management app for managing products, categories and stock i
 
 ## Preview
 
-![Merchant Inventory Vault](assets/readme/merchant_inventory_vault_showcase.png)
+![Merchant Inventory Vault](merchant_inventory_vault_showcase.jpg)
 
 ## Features
 
-- Dashboard with inventory value and stock summaries.
-- Add, view, edit and delete products.
-- Organize products into categories.
-- Search and filter products by stock status.
+- Dashboard with total inventory valuation and low-stock/out-of-stock summaries.
+- Add, view, edit and delete products with unit selection.
+- Organize and filter products by categories and stock status.
 - Track purchase price, selling price, quantity and supplier details.
-- Look up products using Open Food Facts.
-- Select product images from the camera or gallery.
-- Choose INR, PLN or USD display formatting.
+- Look up products online using the Open Food Facts REST API.
+- Select product images from camera or gallery.
+- Display prices in INR, PLN or USD formatting.
 
 ## Tech Stack
 
 - **Flutter & Dart** — application framework
-- **Riverpod** — state management
-- **Hive CE** — local data storage
-- **Open Food Facts** — online product lookup
-- **Intl** — currency formatting
+- **Riverpod** — reactive state management
+- **Hive CE** — offline-first local storage
+- **Open Food Facts** — external product lookup API
+- **Intl** — locale-aware currency formatting
 - **Flutter ScreenUtil** — responsive UI sizing
 
 ## Architecture
 
-The code is organized into presentation, ViewModel, repository, data and shared-logic layers.
+The codebase separates UI, state, persistence, and shared business logic:
 
 ```text
 Presentation → Riverpod ViewModels → Repositories → Data Sources
                                                      ├── Hive CE
                                                      └── Open Food Facts
-```
-
-## Getting Started
-
-1. Clone this repository.
-2. Open the Flutter project directory (the folder containing `pubspec.yaml`).
-3. Install dependencies:
-
-   ```bash
-   flutter pub get
-   ```
-
-4. Run the app:
-
-   ```bash
-   flutter run
-   ```
-
-## Screenshots
-
-<p align="center">
-  <img src="assets/readme/screenshots/dashboard.png" width="18%" alt="Dashboard" />
-  <img src="assets/readme/screenshots/products.png" width="18%" alt="Products" />
-  <img src="assets/readme/screenshots/online_search.png" width="18%" alt="Online product search" />
-  <img src="assets/readme/screenshots/add_product.png" width="18%" alt="Add product" />
-  <img src="assets/readme/screenshots/settings.png" width="18%" alt="Settings" />
-</p>
-
-## Current Status
-
-The core inventory workflow is under development. Remaining work includes Help & Support, reliable offline image storage, import/export and backup/restore, Delete All Data, and final testing.
-
-> Currency selection changes display formatting only; it does not convert stored prices using exchange rates. Remote product images are not guaranteed to be available offline until local image caching is completed.
